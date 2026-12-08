@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { EXPORT_DE } from './export-texts.de';
+import { EXPORT_ES } from './export-texts.es';
+import { EXPORT_FR } from './export-texts.fr';
+import { EXPORT_PL } from './export-texts.pl';
+import { EXPORT_RU } from './export-texts.ru';
 
 /** Texts of the export into files (prompt 011). English is the source. */
 export const EXPORT_EN = {
@@ -52,4 +56,10 @@ export const EXPORT_EN = {
   failed: (name: string, why: string) => `Export to ${name} failed: ${why}`,
 };
 
-export const EXPORT_TEXTS = translatable('export', EXPORT_EN, { de: EXPORT_DE });
+export const EXPORT_TEXTS = translatable('export', EXPORT_EN, {
+  de: EXPORT_DE,
+  fr: EXPORT_FR,
+  es: EXPORT_ES,
+  pl: EXPORT_PL,
+  ru: EXPORT_RU,
+});

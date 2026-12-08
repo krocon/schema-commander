@@ -1,0 +1,37 @@
+import type { Translation } from '../../core/i18n/i18n';
+import type { HISTORY_EN } from './history-texts';
+
+export const HISTORY_FR: Translation<typeof HISTORY_EN> = {
+  title: 'Historique',
+  entries: (n) => `${n} ${n === 0 || n === 1 ? 'entrée' : 'entrées'}`,
+  searchPlaceholder: 'Rechercher…',
+  searchLabel: "Rechercher dans l'historique",
+  connection: 'Connexion',
+  allConnections: 'Toutes les connexions',
+  failedOnly: 'erreurs uniquement',
+  ownOnly: 'uniquement les miennes',
+  listLabel: 'Instructions exécutées',
+  loading: 'Chargement…',
+  nothingFound: 'Aucun résultat.',
+  loadMore: 'Charger plus',
+  previewLabel: "Instruction issue de l'historique",
+  deleteEntry: "Supprimer l'entrée",
+  clear: "Effacer l'historique…",
+  copy: 'Copier',
+  inNewTab: 'Dans un nouvel onglet',
+  runAgain: 'Exécuter à nouveau',
+  saveAsQuery: 'Enregistrer comme requête…',
+  insert: 'Insérer',
+  clearTitle: "Effacer l'historique",
+  clearConnection: (name) =>
+    `Toutes les entrées de la connexion « ${name} » seront définitivement supprimées.`,
+  clearAll: "Tout l'historique sera définitivement supprimé.",
+  panelSearch: "Rechercher dans l'historique",
+  reading: "Lecture de l'historique…",
+  noEntries: 'Aucune entrée.',
+  recent: 'Exécutées récemment',
+  whole: "Tout l'historique…",
+  failed: 'Erreur',
+  cancelled: 'annulée',
+  rows: (n) => `${n} ${n === 0 || n === 1 ? 'ligne' : 'lignes'}`,
+};

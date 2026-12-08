@@ -1,152 +1,152 @@
-# Release und Verteilung
+# Release and Distribution
 
-> Stand: Prompt 034 (Design: `prompts/done/034-release.design.md`). **Releases, Tags, Signierung und
-> Veröffentlichung nur mit Marcs ausdrücklicher Freigabe.** Lizenz: **MIT** (`LICENSE`, `license` in `Cargo.toml`
-> und `package.json`, `bundle.license` in `tauri.conf.json`). Paketquellen: [`distribution.md`](distribution.md),
-> macOS-Signierung Schritt für Schritt: [`macos-signing.md`](macos-signing.md).
+> **[English](release.md)** · [Deutsch](de/release.md) · [Français](fr/release.md) · [Español](es/release.md) · [Polski](pl/release.md) · [Русский](ru/release.md)
 
-## Version – eine Quelle
+> Status: Prompt 034 (design: `prompts/done/034-release.design.md`). **Releases, tags, signing, and publishing require
+> Marc's explicit approval.** Licence: **MIT** (`LICENSE`, `license` in `Cargo.toml` and `package.json`,
+> `bundle.license` in `tauri.conf.json`). Package channels: [`distribution.md`](distribution.md), step-by-step macOS
+> signing: [`macos-signing.md`](macos-signing.md).
 
-| Datei | Version |
+## Version — Single Source of Truth
+
+| File | Version |
 |---|---|
-| `package.json` | **Quelle** (`"version"`) |
-| `src-tauri/tauri.conf.json` | `"version": "../package.json"` – Tauri liest sie dort (App, Pakete, About) |
-| `src-tauri/Cargo.toml`, `Cargo.lock` | Kopie, gesetzt von `scripts/version.mjs` |
+| `package.json` | **Source** (`"version"`) |
+| `src-tauri/tauri.conf.json` | `"version": "../package.json"` — Tauri reads it directly (app, packages, About) |
+| `src-tauri/Cargo.toml`, `Cargo.lock` | Copy, updated by `scripts/version.mjs` |
 
 ```bash
-pnpm version:set 0.2.0      # schreibt package.json, Cargo.toml, Cargo.lock (kein Commit, kein Tag)
-pnpm version:check          # Teil von `pnpm check` und der CI; der Rust-Test in `about.rs` prüft dasselbe
+pnpm version:set 0.2.0      # updates package.json, Cargo.toml, Cargo.lock (no commit, no tag)
+pnpm version:check          # part of `pnpm check` and CI; the Rust test in `about.rs` verifies the same
 ```
 
-Sichtbar ist die Version im Dialog **Über Schema Commander** (Aktion `SHOW_ABOUT`: Menü Hilfe, unter macOS im
-App-Menü) mit Build-Art, Plattform, Tauri- und WebView-Version. „Diagnose kopieren“ legt diese Zeilen für einen
-Fehlerbericht in die Zwischenablage – keine Pfade, keine Verbindungen, nichts vom Nutzer.
+The version appears in **About Schema Commander** (action `SHOW_ABOUT`: Help menu, or App menu on macOS) along with
+build mode, platform, Tauri version, and WebView version. "Copy diagnostics" places those lines on the clipboard for
+bug reports — no file paths, no connections, nothing private.
 
-## Ablauf eines Releases (Checkliste)
+## Release Workflow (Checklist)
 
-1. `main` ist grün (CI auf allen drei Systemen).
-2. `pnpm version:set X.Y.Z`, `pnpm notices` (falls sich Abhängigkeiten geändert haben), `pnpm check`, Commit
+1. `main` is green (CI passing on all three operating systems).
+2. Run `pnpm version:set X.Y.Z`, `pnpm notices` (if dependencies changed), `pnpm check`, and commit
    `chore: release X.Y.Z`.
-3. Notizen: `pnpm release:notes` (Conventional Commits seit dem letzten Tag, gruppiert: Breaking, Features, Fixes,
-   Performance, Doku; `chore`/`test`/`ci` ausgeblendet).
-4. Tag `vX.Y.Z` pushen **oder** Actions → Release → Run workflow. Der Workflow prüft, dass Tag und Version
-   übereinstimmen, baut auf allen drei Systemen und legt einen **Entwurf** an; ein letzter Job hängt
-   `SHA256SUMS.txt` mit den Prüfsummen aller Pakete an.
-5. Pakete aus dem Entwurf auf je einem Rechner je System installieren und starten (siehe „Prüfen“), Notizen
-   einfügen, Entwurf veröffentlichen.
+3. Generate notes: `pnpm release:notes` (Conventional Commits since the last tag, grouped under Breaking, Features,
+   Fixes, Performance, Docs; `chore`/`test`/`ci` omitted).
+4. Push tag `vX.Y.Z` **or** trigger Actions → Release → Run workflow. The workflow verifies that the tag matches the
+   version, builds on all three operating systems, and creates a **draft** release; a final job attaches
+   `SHA256SUMS.txt` with checksums for all packages.
+5. Install and launch the draft packages on one machine per OS (see "Verification"), paste release notes, and publish
+   the draft.
 
-## Pakete je System (`tauri.conf.json` → `bundle`)
+## Packages per OS (`tauri.conf.json` → `bundle`)
 
-| System | Pakete | Einstellungen |
+| OS | Packages | Settings |
 |---|---|---|
-| macOS | `.app`, `.dmg` (universal: Apple Silicon + Intel) | `minimumSystemVersion` 12.0, `hardenedRuntime`, Kategorie `DeveloperTool` |
-| Windows | `.msi` (WiX), `-setup.exe` (NSIS) | NSIS `installMode: currentUser` (keine Admin-Rechte), Englisch/Deutsch; WebView2 per Bootstrapper |
-| Linux | `.deb`, `.rpm`, `.AppImage` | Abhängigkeiten (`libwebkit2gtk-4.1-0`, `libgtk-3-0`) ergänzt Tauri |
+| macOS | `.app`, `.dmg` (universal: Apple Silicon + Intel) | `minimumSystemVersion` 12.0, `hardenedRuntime`, category `DeveloperTool` |
+| Windows | `.msi` (WiX), `-setup.exe` (NSIS) | NSIS `installMode: currentUser` (no admin rights), English/German; WebView2 via bootstrapper |
+| Linux | `.deb`, `.rpm`, `.AppImage` | Dependencies (`libwebkit2gtk-4.1-0`, `libgtk-3-0`) added by Tauri |
 
-In jedem Paket liegt `THIRD-PARTY-NOTICES.txt` (`bundle.resources`); der About-Dialog zeigt die Datei.
+Every package includes `THIRD-PARTY-NOTICES.txt` (`bundle.resources`); the About dialog displays it.
 
-## Signierung (vorbereitet, **nicht eingerichtet**)
+## Code Signing (prepared, **not configured**)
 
-Seit Prompt 048 baut der Workflow vor dem Paket das MCP-Sidecar (`node scripts/mcp-sidecar.mjs`, auf macOS
-universal) und bündelt es über `--config src-tauri/tauri.sidecar.conf.json` als `externalBin` neben die App.
-Lokal genauso: erst das Skript, dann `pnpm tauri build --config src-tauri/tauri.sidecar.conf.json`. Noch nicht
-mit einem echten Paket geprüft. Auf macOS muss das Sidecar mitsigniert werden (Tauri signiert `externalBin`).
+Since Prompt 048, the workflow builds the MCP sidecar before packaging (`node scripts/mcp-sidecar.mjs`, universal on
+macOS) and bundles it via `--config src-tauri/tauri.sidecar.conf.json` as an `externalBin` next to the app. Locally the
+same applies: run the script first, then `pnpm tauri build --config src-tauri/tauri.sidecar.conf.json`. Not yet tested
+with a real package. On macOS the sidecar must be signed alongside the app (Tauri signs `externalBin`).
 
-Ohne Secrets baut `release.yml` **unsignierte** Pakete: macOS warnt über Gatekeeper (Rechtsklick → Öffnen),
-Windows über SmartScreen. Geheimnisse stehen nur als Secrets des Repositories, nie in einer Datei.
+Without secrets, `release.yml` produces **unsigned** packages: macOS warns via Gatekeeper (right-click → Open), Windows
+warns via SmartScreen. Secrets live exclusively in repository secrets, never in committed files.
 
-### macOS – Developer ID und Notarisierung
+### macOS — Developer ID and Notarization
 
-| Secret | Inhalt |
+| Secret | Contents |
 |---|---|
-| `APPLE_CERTIFICATE` | `.p12` des Zertifikats „Developer ID Application“, base64 (`base64 -i cert.p12`) |
-| `APPLE_CERTIFICATE_PASSWORD` | Passwort des `.p12` |
-| `APPLE_SIGNING_IDENTITY` | z. B. `Developer ID Application: Name (TEAMID)` |
-| `APPLE_API_ISSUER`, `APPLE_API_KEY`, `APPLE_API_PRIVATE_KEY` | App-Store-Connect-API-Schlüssel für die Notarisierung (empfohlen): Issuer-Id, Schlüssel-Id, Inhalt der `.p8` |
-| `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID` | stattdessen: Apple-Id, app-spezifisches Passwort, Team-Id |
+| `APPLE_CERTIFICATE` | Base64-encoded `.p12` of the "Developer ID Application" certificate (`base64 -i cert.p12`) |
+| `APPLE_CERTIFICATE_PASSWORD` | Password of the `.p12` |
+| `APPLE_SIGNING_IDENTITY` | e.g. `Developer ID Application: Name (TEAMID)` |
+| `APPLE_API_ISSUER`, `APPLE_API_KEY`, `APPLE_API_PRIVATE_KEY` | App Store Connect API key for notarization (recommended): issuer ID, key ID, contents of `.p8` |
+| `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID` | Alternative: Apple ID, app-specific password, team ID |
 
-Tauri signiert mit Hardened Runtime und reicht zur Notarisierung ein, sobald die Angaben gesetzt sind.
+Tauri signs with Hardened Runtime and submits for notarization as soon as these secrets are configured.
 
-**Entitlements:** keine gesetzt. Die App hat keine Sandbox; JavaScript und **WebAssembly** (die Engine des Editors
-im Worker) laufen im WebContent-Prozess von WKWebView, der Apples eigene JIT-Rechte hat – der App-Prozess braucht
-dafür nach unserem Verständnis kein `com.apple.security.cs.allow-jit`. **Nicht geprüft:** ein signiertes,
-notarisiertes Paket gab es noch nicht (kein Zertifikat). Erster Punkt der Prüfung nach dem Einrichten: Editor
-öffnen, tippen, eine Abfrage ausführen. Scheitert der Worker, ist `bundle.macOS.entitlements` die Stelle
-(`macos-signing.md`).
+**Entitlements:** none configured. The app is not sandboxed; JavaScript and **WebAssembly** (the editor engine running
+in a Web Worker) execute inside WKWebView's WebContent process, which carries Apple's own JIT entitlements — to our
+understanding, the main app process does not need `com.apple.security.cs.allow-jit`. **Unverified:** no signed,
+notarized package has been built yet (no certificate). First verification step once set up: open the editor, type, run
+a query. If the worker fails, `bundle.macOS.entitlements` is the place to adjust (`macos-signing.md`).
 
-**Schlüsselbund:** Die Passwörter der Verbindungen liegen im Schlüsselbund des Systems. macOS bindet den Zugriff an
-die Code-Signatur – ein unsigniertes Paket fragt nach jedem neuen Build einmal; mit Developer-ID-Signatur bleibt
-die Erlaubnis über Updates erhalten.
+**Keychain:** Connection passwords live in the OS keychain. macOS ties access permission to the code signature — an
+unsigned build prompts once after every rebuild, whereas a Developer ID signature preserves access across updates.
 
-### Windows – Code Signing
+### Windows — Code Signing
 
-| Secret | Inhalt |
+| Secret | Contents |
 |---|---|
-| `WINDOWS_CERTIFICATE` | `.pfx`, base64 |
-| `WINDOWS_CERTIFICATE_PASSWORD` | Passwort des `.pfx` |
+| `WINDOWS_CERTIFICATE` | Base64-encoded `.pfx` |
+| `WINDOWS_CERTIFICATE_PASSWORD` | Password of the `.pfx` |
 
-Der Workflow importiert das Zertifikat und setzt `bundle.windows.certificateThumbprint`; Tauri signiert `.exe`,
-`.msi` und den NSIS-Installer. Neue OV/EV-Schlüssel liegen meist auf Hardware oder in einem HSM – dann über
-`bundle.windows.signCommand` (z. B. Azure Trusted Signing). Entscheidung offen (Kosten).
+The workflow imports the certificate and sets `bundle.windows.certificateThumbprint`; Tauri signs `.exe`, `.msi`, and
+the NSIS installer. Newer OV/EV keys typically live on hardware tokens or HSMs — in that case use
+`bundle.windows.signCommand` (e.g. Azure Trusted Signing). Decision open (cost).
 
 ### Linux
 
-Keine Signatur. `SHA256SUMS.txt` liegt am Release.
+No signing. `SHA256SUMS.txt` is attached to the release.
 
-## Nach Updates suchen (ohne Installation)
+## Check for Updates (without auto-install)
 
-*Hilfe → Nach Updates suchen …* fragt GitHub nach dem neuesten veröffentlichten Release
-(`api.github.com/repos/krocon/schema-commander/releases/latest`) und vergleicht es mit der eigenen Version
-(`src-tauri/src/update.rs`). Ist es neuer, zeigt der Dialog Version, Datum und Notizen und öffnet auf Wunsch die
-Seite des Release im Browser – geladen und installiert wird nichts. Beim Start fragt die App von selbst höchstens
-einmal am Tag (Einstellung *Allgemein → Beim Start nach Updates suchen*, Vorgabe an); eine neuere Version steht
-dann nur als Knopf in der Statuszeile, „Diese Version überspringen“ lässt sie verschwinden.
+*Help → Check for updates …* queries GitHub for the latest published release
+(`api.github.com/repos/krocon/schema-commander/releases/latest`) and compares it against the running version
+(`src-tauri/src/update.rs`). If newer, the dialog displays the version, date, and release notes and optionally opens the
+release page in the browser — nothing is downloaded or installed. On startup the app checks automatically at most once
+per day (setting *General → Check for updates on startup*, on by default); a newer version appears only as a status-bar
+button, and "Skip this version" dismisses it.
 
-- Gesendet wird nichts vom Nutzer: keine Kennung, keine Version, keine Plattform – nur die Anfrage selbst.
-- GitHub lässt bei `latest` Entwürfe und Vorabversionen aus; die App bietet sie auch dann nicht an, wenn die
-  Antwort eine nennt. **Solange kein Release veröffentlicht ist (nur Entwurf), antwortet GitHub mit 404** und der
-  Dialog sagt, dass es noch kein Release gibt.
-- Der Tag eines Release muss eine Version sein (`vX.Y.Z`), sonst gilt die Antwort als unlesbar.
+- Nothing about the user is sent: no identifier, no version, no platform — only the request itself.
+- GitHub omits drafts and pre-releases from `latest`; the app also refuses to offer them even if a response mentions
+  one. **Until a release is published (drafts only), GitHub returns 404** and the dialog reports that no release exists
+  yet.
+- A release tag must be a version (`vX.Y.Z`), otherwise the response is treated as unreadable.
 
-## Auto-Update (`tauri-plugin-updater`) – bewertet, **nicht aufgenommen**
+## Auto-Update (`tauri-plugin-updater`) — evaluated, **not adopted**
 
-| Punkt | Bewertung |
+| Aspect | Assessment |
 |---|---|
-| Nutzen | Updates ohne erneuten Download für Windows, macOS und AppImage (`.deb`/`.rpm`: Paketverwaltung) |
-| Voraussetzung | ein eigenes Schlüsselpaar (`pnpm tauri signer generate`): öffentlicher Schlüssel in `tauri.conf.json` (`plugins.updater.pubkey`), privater als Secret `TAURI_SIGNING_PRIVATE_KEY` (+ `_PASSWORD`); `bundle.createUpdaterArtifacts: true`; Endpunkt `latest.json` der GitHub-Releases (erzeugt `tauri-action`) |
-| Sicherheit | Signaturprüfung im Plugin; eine weitere Capability (`updater:default`). **Wer den privaten Schlüssel verliert, kann installierte Versionen nie mehr aktualisieren** – er gehört Marc, nicht in dieses Repository |
-| macOS | nur sinnvoll mit signierter und notarisierter App |
-| Entscheidung | **nicht jetzt.** Ohne Schlüsselpaar, ohne Signatur und ohne ein erstes öffentliches Release wäre das Plugin eine Abhängigkeit, die nichts tut und nicht geprüft werden kann. Die Stellen sind vorbereitet (Kommentar in `release.yml`) |
+| Benefit | In-place updates without manual download on Windows, macOS, and AppImage (`.deb`/`.rpm` use package managers) |
+| Prerequisites | Dedicated key pair (`pnpm tauri signer generate`): public key in `tauri.conf.json` (`plugins.updater.pubkey`), private key as secret `TAURI_SIGNING_PRIVATE_KEY` (+ `_PASSWORD`); `bundle.createUpdaterArtifacts: true`; GitHub Releases `latest.json` endpoint (generated by `tauri-action`) |
+| Security | Signature verification in the plugin; one extra capability (`updater:default`). **Losing the private key permanently prevents updating installed builds** — it belongs to Marc, never in this repository |
+| macOS | Only sensible with a signed and notarized app |
+| Decision | **Not now.** Without a key pair, code signing, or a first public release, the plugin would be an untestable dependency doing nothing. Integration points are prepared (commented in `release.yml`) |
 
-So wird es eingeschaltet, wenn es so weit ist: Schlüsselpaar erzeugen und sicher verwahren; `tauri-plugin-updater`
-aufnehmen (Begründung in `architecture.md`), `updater:default` in die Capability; Einstellung „beim Start nach
-Updates suchen“ und Aktion „Nach Updates suchen“ gibt es schon (oben) – sie rufen dann den Updater; gefundene Updates werden **gemeldet**
-(Version, Notizen, „Jetzt installieren“/„Später“), nie still installiert; Kanal „stable“ = veröffentlichte
-Releases (Entwürfe und Vorabversionen zählen nicht).
+How to enable it when ready: generate and safely store the key pair; add `tauri-plugin-updater` (document rationale in
+`architecture.md`), add `updater:default` to capabilities; the "Check for updates on startup" setting and "Check for
+updates" action already exist (above) and will simply call the updater; discovered updates are **announced** (version,
+notes, "Install now"/"Later"), never installed silently; channel "stable" = published releases only (drafts and
+pre-releases excluded).
 
-## Lizenzhinweise
+## Third-Party Licence Notices
 
-`THIRD-PARTY-NOTICES.txt` im Wurzelordner, erzeugt mit `pnpm notices` (`scripts/notices.mjs`, ohne weitere
-Werkzeuge): die Lizenztexte aller ausgelieferten Teile – Rust-Crates über normale Abhängigkeiten aller
-Zielplattformen (`cargo metadata`, also eine Obergrenze) und npm-Laufzeitpakete (`pnpm licenses list --prod`),
-darunter `editlicious-editor` mit seiner eigenen `THIRD-PARTY-NOTICES.txt` für die Crates in seinem WebAssembly.
-Gleiche Texte stehen einmal mit allen Komponenten; Crates ohne Lizenzdatei bekommen den Standardtext einer
-angebotenen Lizenz. `pnpm check`, die CI und der Release-Workflow prüfen mit `pnpm notices:check`, dass die Datei
-zu den Abhängigkeiten passt – nach jeder Änderung an `Cargo.lock` oder `pnpm-lock.yaml`: `pnpm notices`.
+`THIRD-PARTY-NOTICES.txt` in the repository root, generated with `pnpm notices` (`scripts/notices.mjs`, zero extra
+tools): licence texts of all shipped components — normal Rust crate dependencies across all target platforms
+(`cargo metadata`, an upper bound) and production npm packages (`pnpm licenses list --prod`), including
+`editlicious-editor` with its own `THIRD-PARTY-NOTICES.txt` for the crates compiled into its WebAssembly. Identical
+licence texts are deduplicated with all applicable components listed; crates lacking a licence file receive the standard
+text of an offered licence. `pnpm check`, CI, and the release workflow verify via `pnpm notices:check` that the file
+matches current dependencies — run `pnpm notices` after any change to `Cargo.lock` or `pnpm-lock.yaml`.
 
-Stand 034: fast alles MIT, Apache-2.0, BSD, ISC, Zlib, Unicode. **MPL-2.0** in `cssparser`, `cssparser-macros`,
-`dtoa-short`, `selectors` (Tauris HTML-Verarbeitung) und `option-ext` (über `dirs`): Copyleft auf Dateiebene,
-unverändert genutzt genügt der Hinweis samt Bezugsquelle. **BSL-1.0** (`clipboard-win`, `error-code`) verlangt den
-Text nur in Quelltext-Weitergaben; die Crates liefern keine Lizenzdatei mit und stehen deshalb in der Liste „ohne
-Lizenzdatei“.
+Status as of 034: almost everything is MIT, Apache-2.0, BSD, ISC, Zlib, or Unicode. **MPL-2.0** in `cssparser`,
+`cssparser-macros`, `dtoa-short`, `selectors` (Tauri's HTML handling) and `option-ext` (via `dirs`): file-level
+copyleft; used unmodified, attribution and source link suffice. **BSL-1.0** (`clipboard-win`, `error-code`) requires the
+licence text only for source redistributions; those crates omit a licence file and therefore appear under "without
+licence file".
 
-## Prüfen (Akzeptanz)
+## Verification (Acceptance)
 
-| System | Was | Stand 034 |
+| OS | Steps | Status (034) |
 |---|---|---|
-| macOS | `.dmg` öffnen, App nach Programme ziehen, starten (unsigniert: Rechtsklick → Öffnen); Editor tippt, Abfrage läuft, About zeigt die Version; App löschen | **offen** – es wurde kein Paket gebaut und kein Tag gesetzt |
-| Windows | `-setup.exe` ohne Admin installieren, starten, deinstallieren; `.msi` ebenso | **offen** |
-| Linux | `.deb` installieren (`apt install ./…deb`), starten, entfernen; AppImage starten | **offen** |
+| macOS | Open `.dmg`, drag app to Applications, launch (unsigned: right-click → Open); editor types, query runs, About shows version; remove app | **open** — no package built and no tag created yet |
+| Windows | Install `-setup.exe` without admin rights, launch, uninstall; repeat with `.msi` | **open** |
+| Linux | Install `.deb` (`apt install ./…deb`), launch, remove; run AppImage | **open** |
 
-Der Workflow selbst lief noch nie: Er entsteht aus dem von `files-and-folders-tauri`, wo er Pakete baut; hier
-wartet er auf den ersten Tag.
+The workflow itself has not run yet: it is derived from `files-and-folders-tauri`, where it builds packages; here it
+awaits the first tag.

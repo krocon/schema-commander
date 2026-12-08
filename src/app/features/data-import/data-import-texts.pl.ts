@@ -1,0 +1,122 @@
+import type { Translation } from '../../core/i18n/i18n';
+import type { DATA_IMPORT_EN } from './data-import-texts';
+
+const pl = (n: number, one: string, few: string, many: string): string => {
+  const a = Math.abs(n);
+  if (a === 1) return one;
+  const m10 = a % 10;
+  const m100 = a % 100;
+  return m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many;
+};
+
+const rows = (n: number) => `${n.toLocaleString('pl')} ${pl(n, 'wiersz', 'wiersze', 'wierszy')}`;
+
+export const DATA_IMPORT_PL: Translation<typeof DATA_IMPORT_EN> = {
+  title: 'Importuj dane',
+  file: 'Plik',
+  chooseFile: 'Wybierz plik…',
+  noFile: 'Nie wybrano pliku',
+  fileTypes: 'CSV, TSV, JSON, NDJSON',
+  format: 'Format',
+  delimiter: 'Separator',
+  encoding: 'Kodowanie',
+  header: 'Wiersz nagłówka',
+  skipLines: 'Pomiń linie',
+  nullTexts: 'Teksty dla NULL',
+  emptyIsNull: 'Puste pole oznacza NULL',
+  detect: 'wykryj',
+  yes: 'tak',
+  no: 'nie',
+  comma: 'Przecinek',
+  semicolon: 'Średnik',
+  tab: 'Tabulator',
+  pipe: 'Kreska pionowa',
+  formats: {
+    auto: 'wykryj',
+    csv: 'CSV / TSV',
+    json: 'JSON (tablica obiektów)',
+    ndjson: 'NDJSON (jeden obiekt na linię)',
+  },
+  delimiterIs: (d) => `separator ${d}`,
+  withHeader: 'z wierszem nagłówka',
+  withoutHeader: 'bez wiersza nagłówka',
+  preview: 'Początek pliku',
+  previewBroken: (n) =>
+    `${n} ${pl(
+      n,
+      'rekord z początku nie został odczytany',
+      'rekordy z początku nie zostały odczytane',
+      'rekordów z początku nie zostało odczytanych',
+    )}.`,
+  previewFailed: (why) => `Nie udało się odczytać pliku: ${why}`,
+  empty: 'Plik nie zawiera żadnych rekordów.',
+  target: 'Cel',
+  schema: 'Schemat',
+  existingTable: 'Istniejąca tabela',
+  newTable: 'Nowa tabela',
+  table: 'Tabela',
+  chooseTable: '– wybierz –',
+  tableName: 'Nazwa',
+  ddl: 'Instrukcja tworząca tabelę (można zmienić)',
+  propose: 'Zaproponuj ponownie',
+  createTable: 'Utwórz tabelę',
+  created: (name) => `Utworzono tabelę ${name}.`,
+  createFailed: (why) => `Nie utworzono tabeli: ${why}`,
+  mapping: 'Kolumny',
+  targetColumn: 'Kolumna tabeli',
+  type: 'Typ',
+  source: 'Wartość z',
+  skipColumn: '– nic (wartość domyślna) –',
+  fixedValue: 'stała wartość',
+  fixedLabel: (column) => `Stała wartość dla ${column}`,
+  sourceLabel: (column) => `Wartość dla ${column}`,
+  unfilled: (names) => `Bez wartości i bez wartości domyślnej: ${names}`,
+  conversion: 'Konwersja',
+  trim: 'Usuń białe znaki wokół wartości',
+  decimalComma: 'Liczby z przecinkiem dziesiętnym (1.234,56)',
+  dates: 'Daty',
+  datesIso: 'najpierw rok (2026-11-30)',
+  datesDmy: 'najpierw dzień (30.11.2026)',
+  datesMdy: 'najpierw miesiąc (11/30/2026)',
+  mode: 'Zapis',
+  clearFirst: 'Najpierw usuń wszystkie wiersze z tabeli',
+  onError: 'Gdy wiersz nie powiedzie się',
+  abort: 'zatrzymaj import',
+  skip: 'pomiń wiersz i zapisz go w raporcie',
+  wholeTransaction: 'Wszystko w jednej transakcji (wszystkie wiersze albo żaden)',
+  errorFile: 'Plik błędów',
+  chooseErrorFile: 'Wybierz…',
+  noErrorFile: 'brak – wyświetlane są tylko pierwsze problemy',
+  start: 'Importuj',
+  running: (n) => `Odczytano ${n.toLocaleString('pl')} ${pl(n, 'rekord', 'rekordy', 'rekordów')}…`,
+  stop: 'Zatrzymaj',
+  close: 'Zamknij',
+  again: 'Kolejny import',
+  done: (n) => `Zaimportowano ${rows(n)}.`,
+  doneSkipped: (n, skipped) => `Zaimportowano ${rows(n)}, pominięto ${rows(skipped)}.`,
+  cancelledNothing: 'Zatrzymano. Nic nie zaimportowano: tabela pozostała bez zmian.',
+  cancelledSome: (n) =>
+    `Zatrzymano. ${n.toLocaleString('pl')} ${pl(
+      n,
+      'dotychczas zaimportowany wiersz pozostaje',
+      'dotychczas zaimportowane wiersze pozostają',
+      'dotychczas zaimportowanych wierszy pozostaje',
+    )} w tabeli.`,
+  failedNothing: 'Niepowodzenie. Nic nie zaimportowano: tabela pozostała bez zmian.',
+  failedSome: (n) =>
+    `Niepowodzenie. ${n.toLocaleString('pl')} ${pl(
+      n,
+      'wcześniej zaimportowany wiersz pozostaje',
+      'wcześniej zaimportowane wiersze pozostają',
+      'wcześniej zaimportowanych wierszy pozostaje',
+    )} w tabeli.`,
+  failed: (why) => `Import nie powiódł się: ${why}`,
+  counts: (read, written, skipped) =>
+    `Odczytano ${read.toLocaleString('pl')} · zapisano ${written.toLocaleString('pl')} · pominięto ${skipped.toLocaleString('pl')}`,
+  emptied: 'Tabela została wcześniej opróżniona: dotychczasowe wiersze zostały usunięte.',
+  problems: 'Pierwsze problemy',
+  line: (n) => (n > 0 ? `Linia ${n.toLocaleString('pl')}` : 'Plik'),
+  showErrorFile: 'Pokaż plik błędów',
+  dialogFailed: 'Nie udało się otworzyć okna wyboru pliku.',
+  notConnected: 'Najpierw otwórz połączenie.',
+};

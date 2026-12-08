@@ -16,10 +16,21 @@
     if (text !== undefined) node.textContent = text;
     return node;
   };
+  const tr = (key, fallback, params) => {
+    const api = window.SC_I18N;
+    if (api && typeof api.t === 'function') {
+      const out = api.t(key, params);
+      if (out && out !== key) return out;
+    }
+    if (!params) return fallback;
+    return fallback.replace(/\{([a-zA-Z0-9_]+)\}/g, (m, k) => (k in params ? String(params[k]) : m));
+  };
+  const langTag = () => (window.SC_I18N && typeof window.SC_I18N.getLang === 'function' ? window.SC_I18N.getLang() : 'en');
   root.classList.add('js');
 
   /* ── headings: words rise from their line ── */
-  for (const head of $$('.split')) {
+  function splitHeading(head) {
+    if (head.querySelector('.w')) return;
     let i = 0;
     const wrap = (node) => {
       for (const child of [...node.childNodes]) {
@@ -40,6 +51,10 @@
     };
     wrap(head);
   }
+  for (const head of $$('.split')) splitHeading(head);
+  addEventListener('sc-lang-change', () => {
+    for (const head of $$('.split')) splitHeading(head);
+  });
 
   /* ── reveal on scroll ── */
   const arrive = (node) => {
@@ -111,7 +126,9 @@
     const scenes = $$('.story-pin .stack > *', story);
     const count = $('.story-count', story);
     const title = $('.story-pin .win-bar span', story);
+    let activeStep = 0;
     const show = (i) => {
+      activeStep = i;
       steps.forEach((s, k) => s.classList.toggle('on', k === i));
       scenes.forEach((s, k) => s.classList.toggle('on', k === i));
       if (count) count.textContent = `${i + 1} / ${steps.length}`;
@@ -134,6 +151,9 @@
     }, { rootMargin: '-45% 0px -45% 0px' });
     steps.forEach((s) => io.observe(s));
     show(0);
+    addEventListener('sc-lang-change', () => {
+      if (title && steps[activeStep]?.dataset.title) title.textContent = steps[activeStep].dataset.title;
+    });
   }
 
   /* ── sub navigation: mark the group in view ── */
@@ -168,6 +188,9 @@
       }
       label.textContent = buttons[i].textContent.trim();
     };
+    addEventListener('sc-lang-change', () => {
+      if (buttons[current]) label.textContent = buttons[current].textContent.trim();
+    });
     const stop = () => { clearInterval(auto); auto = null; };
     buttons.forEach((b, i) => b.addEventListener('click', () => { schemeBox.dataset.touched = '1'; stop(); pick(i); }));
     if (!reduce) {
@@ -183,7 +206,7 @@
   for (const input of $$('input[data-filter]')) {
     const rows = $$(input.dataset.filter);
     const none = $(input.dataset.none);
-    input.addEventListener('input', () => {
+    const applyFilter = () => {
       const q = input.value.trim().toLowerCase();
       let shown = 0;
       for (const r of rows) {
@@ -192,7 +215,9 @@
         if (!r.hidden && !group) shown++;
       }
       if (none) none.hidden = shown > 0;
-    });
+    };
+    input.addEventListener('input', applyFilter);
+    addEventListener('sc-lang-change', applyFilter);
   }
 
   /* ── SQL as coloured lines (used by the demo; the static scenes are coloured in the HTML) ── */
@@ -225,8 +250,24 @@
     const rowsOut = $('[data-rows]', box);
     const statsOut = $('[data-stats]', box);
     const tabName = $('.demo-tabs .tab.on span', box);
-    const nf = new Intl.NumberFormat('en-US');
-    const money = (cents) => `${cents < 0 ? '-' : ''}${nf.format(Math.floor(Math.abs(cents) / 100))}.${String(Math.abs(cents) % 100).padStart(2, '0')}`;
+    let nf;
+    let nf2;
+    let decSep;
+    let pr;
+    const refreshLocale = () => {
+      const tag = langTag();
+      nf = new Intl.NumberFormat(tag);
+      nf2 = new Intl.NumberFormat(tag, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      decSep = nf.formatToParts(1.1).find((p) => p.type === 'decimal')?.value || '.';
+      pr = new Intl.PluralRules(tag);
+    };
+    refreshLocale();
+    const money = (cents) => `${cents < 0 ? '-' : ''}${nf.format(Math.floor(Math.abs(cents) / 100))}${decSep}${String(Math.abs(cents) % 100).padStart(2, '0')}`;
+    const rowLabel = (count) => {
+      const rule = pr.select(count);
+      const cap = rule.charAt(0).toUpperCase() + rule.slice(1);
+      return tr(`dynamic.demoRows${cap}`, `${count} rows`, { count: nf.format(count) });
+    };
 
     // the data: fixed, so the same statement always gives the same rows
     const customers = [
@@ -350,7 +391,9 @@
       result.querySelector('table')?.remove();
       result.prepend(table);
       empty.classList.toggle('on', view.length === 0);
-      rowsOut.textContent = view.length === data.rows.length ? `${view.length} rows` : `${view.length} of ${data.rows.length} rows`;
+      rowsOut.textContent = view.length === data.rows.length
+        ? rowLabel(view.length)
+        : tr('dynamic.demoRowsOf', '{shown} of {total} rows', { shown: nf.format(view.length), total: nf.format(data.rows.length) });
       mark();
     }
 
@@ -374,12 +417,14 @@
           if (data.cols[x].num) { nums.push(v); scale = scale === null ? data.cols[x].type : scale === data.cols[x].type ? scale : 'mixed'; }
         }
       } else for (const td of cells) td.classList.remove('sel');
-      if (!count) { statsOut.textContent = 'Mark cells: the status line adds them up'; return; }
-      if (!nums.length || scale === 'mixed') { statsOut.textContent = `Count ${count}`; return; }
+      if (!count) { statsOut.textContent = tr('dynamic.demoSelectHint', 'Mark cells: the status line adds them up'); return; }
+      if (!nums.length || scale === 'mixed') { statsOut.textContent = tr('dynamic.demoCount', 'Count {count}', { count: nf.format(count) }); return; }
       const fmt = scale === 'numeric' ? money : (v) => nf.format(v);
       const sum = nums.reduce((s, v) => s + v, 0);
-      const avg = scale === 'numeric' ? money(Math.round(sum / nums.length)) : (sum / nums.length).toFixed(2);
-      statsOut.textContent = `Count ${count} · Sum ${fmt(sum)} · Avg ${avg} · Min ${fmt(Math.min(...nums))} · Max ${fmt(Math.max(...nums))}`;
+      const avg = scale === 'numeric' ? money(Math.round(sum / nums.length)) : nf2.format(sum / nums.length);
+      statsOut.textContent = tr('dynamic.demoStats', 'Count {count} · Sum {sum} · Avg {avg} · Min {min} · Max {max}', {
+        count: nf.format(count), sum: fmt(sum), avg, min: fmt(Math.min(...nums)), max: fmt(Math.max(...nums)),
+      });
     }
     const at = (target) => { const td = target.closest?.('td[data-x]'); return td ? { x: +td.dataset.x, y: +td.dataset.y } : null; };
     result.addEventListener('pointerdown', (e) => {
@@ -433,5 +478,9 @@
     anchor = { x: 3, y: 0 };
     focus = { x: 3, y: view.length - 1 };
     mark();
+    addEventListener('sc-lang-change', () => {
+      refreshLocale();
+      draw(false);
+    });
   }
 })();

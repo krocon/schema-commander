@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { BACKUP_DE } from './backup-texts.de';
+import { BACKUP_ES } from './backup-texts.es';
+import { BACKUP_FR } from './backup-texts.fr';
+import { BACKUP_PL } from './backup-texts.pl';
+import { BACKUP_RU } from './backup-texts.ru';
 
 /** Texts of backup and restore (prompt 044). English is the source. */
 export const BACKUP_EN = {
@@ -86,4 +90,10 @@ export const BACKUP_EN = {
 };
 
 export type BackupTexts = typeof BACKUP_EN;
-export const BACKUP_TEXTS = translatable('backup', BACKUP_EN, { de: BACKUP_DE });
+export const BACKUP_TEXTS = translatable('backup', BACKUP_EN, {
+  de: BACKUP_DE,
+  fr: BACKUP_FR,
+  es: BACKUP_ES,
+  pl: BACKUP_PL,
+  ru: BACKUP_RU,
+});

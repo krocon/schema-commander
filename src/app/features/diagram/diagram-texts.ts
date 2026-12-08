@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { DIAGRAM_DE } from './diagram-texts.de';
+import { DIAGRAM_ES } from './diagram-texts.es';
+import { DIAGRAM_FR } from './diagram-texts.fr';
+import { DIAGRAM_PL } from './diagram-texts.pl';
+import { DIAGRAM_RU } from './diagram-texts.ru';
 
 const n = (count: number, one: string, many: string) =>
   count === 1 ? `1 ${one}` : `${count.toLocaleString('en')} ${many}`;
@@ -59,4 +63,10 @@ export const DIAGRAM_EN = {
   virtual: 'defined here, not in the database',
 };
 
-export const DIAGRAM_TEXTS = translatable('diagram', DIAGRAM_EN, { de: DIAGRAM_DE });
+export const DIAGRAM_TEXTS = translatable('diagram', DIAGRAM_EN, {
+  de: DIAGRAM_DE,
+  fr: DIAGRAM_FR,
+  es: DIAGRAM_ES,
+  pl: DIAGRAM_PL,
+  ru: DIAGRAM_RU,
+});

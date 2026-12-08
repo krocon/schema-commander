@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { SAVED_DE } from './saved-texts.de';
+import { SAVED_ES } from './saved-texts.es';
+import { SAVED_FR } from './saved-texts.fr';
+import { SAVED_PL } from './saved-texts.pl';
+import { SAVED_RU } from './saved-texts.ru';
 
 /** Texts of the saved queries (prompt 024). English is the source. */
 export const SAVED_EN = {
@@ -46,4 +50,10 @@ export const SAVED_EN = {
   boundTo: (connection: string) => `Connection: ${connection}`,
 };
 
-export const SAVED_TEXTS = translatable('saved', SAVED_EN, { de: SAVED_DE });
+export const SAVED_TEXTS = translatable('saved', SAVED_EN, {
+  de: SAVED_DE,
+  fr: SAVED_FR,
+  es: SAVED_ES,
+  pl: SAVED_PL,
+  ru: SAVED_RU,
+});

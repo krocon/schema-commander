@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { SNIPPET_DE } from './snippet-texts.de';
+import { SNIPPET_ES } from './snippet-texts.es';
+import { SNIPPET_FR } from './snippet-texts.fr';
+import { SNIPPET_PL } from './snippet-texts.pl';
+import { SNIPPET_RU } from './snippet-texts.ru';
 
 /** Texts of the snippet editor (prompt 024). English is the source. */
 export const SNIPPET_EN = {
@@ -27,4 +31,10 @@ export const SNIPPET_EN = {
   tooMany: 'There is no room for more snippets.',
 };
 
-export const SNIPPET_TEXTS = translatable('snippets', SNIPPET_EN, { de: SNIPPET_DE });
+export const SNIPPET_TEXTS = translatable('snippets', SNIPPET_EN, {
+  de: SNIPPET_DE,
+  fr: SNIPPET_FR,
+  es: SNIPPET_ES,
+  pl: SNIPPET_PL,
+  ru: SNIPPET_RU,
+});

@@ -7,7 +7,7 @@
 //   4. an umlaut or ß outside `*.de.ts` (German belongs into the German catalogs).
 // A line that must stay as it is ends with `// texts-ok: <why>`; in a template `<!-- texts-ok: <why> -->`
 // on the line before.
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -110,11 +110,14 @@ export function checkTemplate(template) {
   return problems;
 }
 
+const TRANSLATION_FILE = /\.(de|fr|es|pl|ru)\.ts$/;
+const REQUIRED_LANG_SUFFIXES = ['de', 'fr', 'es', 'pl', 'ru'];
+
 /** The problems of one source file. */
 export function checkSource(path, source) {
   const problems = [];
   const lines = source.split('\n');
-  if (!path.endsWith('.de.ts')) {
+  if (!TRANSLATION_FILE.test(path)) {
     lines.forEach((line, n) => {
       if (/[äöüÄÖÜß]/.test(line) && !/texts-ok:/.test(line)) {
         problems.push({ line: n + 1, kind: 'german', text: line.trim().slice(0, 60) });
@@ -147,6 +150,18 @@ function main() {
     for (const p of checkSource(path, readFileSync(path, 'utf8'))) {
       count++;
       console.log(`${relative(process.cwd(), path)}:${p.line}  ${p.kind}: ${p.text}`);
+    }
+    if (path.endsWith('.de.ts')) {
+      const base = path.slice(0, -'.de.ts'.length);
+      for (const lang of REQUIRED_LANG_SUFFIXES) {
+        const companion = `${base}.${lang}.ts`;
+        if (!existsSync(companion)) {
+          count++;
+          console.log(
+            `${relative(process.cwd(), path)}:1  missing: ${relative(process.cwd(), companion)}`,
+          );
+        }
+      }
     }
   }
   if (count > 0) {

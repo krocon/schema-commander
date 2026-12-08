@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { SHORTCUT_DIALOG_DE } from './shortcut-dialog-texts.de';
+import { SHORTCUT_DIALOG_ES } from './shortcut-dialog-texts.es';
+import { SHORTCUT_DIALOG_FR } from './shortcut-dialog-texts.fr';
+import { SHORTCUT_DIALOG_PL } from './shortcut-dialog-texts.pl';
+import { SHORTCUT_DIALOG_RU } from './shortcut-dialog-texts.ru';
 
 /** Texts of the shortcut editor and overview (prompt 002). */
 export const SHORTCUT_DIALOG_EN = {
@@ -30,4 +34,8 @@ export const SHORTCUT_DIALOG_EN = {
 
 export const SHORTCUT_DIALOG_TEXTS = translatable('shortcutDialog', SHORTCUT_DIALOG_EN, {
   de: SHORTCUT_DIALOG_DE,
+  fr: SHORTCUT_DIALOG_FR,
+  es: SHORTCUT_DIALOG_ES,
+  pl: SHORTCUT_DIALOG_PL,
+  ru: SHORTCUT_DIALOG_RU,
 });

@@ -1,0 +1,47 @@
+import type { Translation } from '../../core/i18n/i18n';
+import type { SAVED_EN } from './saved-texts';
+
+export const SAVED_ES: Translation<typeof SAVED_EN> = {
+  search: 'Buscar consultas guardadas',
+  tree: 'Consultas guardadas',
+  empty:
+    'Aún no hay consultas guardadas. «Guardar como consulta…» conserva aquí el texto de una pestaña.',
+  nothingFound: 'Ninguna consulta guardada coincide.',
+  reading: 'Leyendo…',
+  truncated: 'Hay más archivos en esta carpeta de los que se muestran.',
+  folderCount: (n) => (n === 1 ? '1 consulta' : `${n} consultas`),
+  open: 'Abrir',
+  openHint: 'Abrir en una pestaña nueva (Intro)',
+  insert: 'Insertar',
+  insertHint: 'Insertar en el editor (Alt+Intro)',
+  run: 'Ejecutar',
+  runHint: 'Abrir en una pestaña nueva y ejecutar (Ctrl/Cmd+Intro)',
+  edit: 'Propiedades…',
+  delete: 'Eliminar',
+  deleteTitle: 'Eliminar consulta guardada',
+  deleteQuestion: (name) =>
+    `«${name}» se enviará a la papelera del sistema. Podrá recuperarla desde allí.`,
+  folder: 'Carpeta de consultas guardadas',
+  chooseFolder: 'Elegir carpeta…',
+  defaultFolder: 'Usar la carpeta predeterminada',
+  folderGone: 'La carpeta de consultas guardadas ya no existe; se usa la carpeta predeterminada.',
+  saved: (name) => `Se guardó «${name}».`,
+  nothingToSave: 'No hay texto para guardar.',
+  saveTitle: 'Guardar como consulta',
+  editTitle: 'Propiedades de la consulta guardada',
+  name: 'Nombre',
+  folderField: 'Carpeta',
+  folderHint:
+    'Vacío = carpeta raíz; a/b = carpeta b dentro de la carpeta a. Las carpetas nuevas se crean automáticamente.',
+  description: 'Descripción',
+  tags: 'Etiquetas',
+  tagsHint: 'Separadas por comas.',
+  bind: (connection) => `Vinculada a la conexión «${connection}»`,
+  bindNone: 'Vinculada a una conexión',
+  bindHint: 'Al abrirla desde aquí, la consulta se inicia en esa conexión.',
+  save: 'Guardar',
+  nameMissing: 'Una consulta guardada necesita un nombre.',
+  folderInvalid: 'Este no es un nombre de carpeta válido.',
+  preview: 'Vista previa',
+  boundTo: (connection) => `Conexión: ${connection}`,
+};

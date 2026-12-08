@@ -1,5 +1,9 @@
 import { translatable } from './core/i18n/i18n';
 import { APP_DE } from './app-texts.de';
+import { APP_ES } from './app-texts.es';
+import { APP_FR } from './app-texts.fr';
+import { APP_PL } from './app-texts.pl';
+import { APP_RU } from './app-texts.ru';
 
 /** Texts of the window: toolbar, sidebar, status line, notices. English is the source. */
 export const APP_EN = {
@@ -64,4 +68,10 @@ export const APP_EN = {
     'The editor is not empty: the history does not replace text you have written. Open the history to insert a statement.',
 };
 
-export const APP_TEXTS = translatable('app', APP_EN, { de: APP_DE });
+export const APP_TEXTS = translatable('app', APP_EN, {
+  de: APP_DE,
+  fr: APP_FR,
+  es: APP_ES,
+  pl: APP_PL,
+  ru: APP_RU,
+});

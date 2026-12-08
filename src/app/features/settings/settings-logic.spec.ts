@@ -125,7 +125,7 @@ describe('settings as a file', () => {
       settings: {
         editorFontSize: 4000,
         editorTabWidth: 8,
-        language: 'fr',
+        language: 'xx',
         nullText: '<script>',
         activeConnection: 'theirs',
         somethingNew: true,

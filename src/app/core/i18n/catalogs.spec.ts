@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { CATALOGS, PHRASEBOOKS, setLanguage } from './i18n';
+import { CATALOGS, LANGUAGES, PHRASEBOOKS, TRANSLATED_LANGUAGES, setLanguage } from './i18n';
 import { ACTIONS, ACTION_GROUPS } from '../actions/action-catalog';
 import { actionLabel, groupLabel } from '../actions/action-texts';
+import { THEME_LABEL_SOURCES } from '../theme/tokens';
 import '../../app-texts';
 import '../actions/keymap-texts';
 import '../connections/connection-model-texts';
@@ -92,6 +93,11 @@ const SAME = new Set<string>([
   'Deutsch',
   'Editor',
   'English',
+  'Español',
+  'Français',
+  'Polski',
+  'System',
+  'Русский',
   'Esc',
   'Excel (.xlsx)',
   'Filter',
@@ -210,13 +216,26 @@ describe('translation catalogs (prompt 017)', () => {
     expect(PHRASEBOOKS.has('themeLabels')).toBe(true);
   });
 
-  it('German has every key of English, with the same signatures', () => {
+  it('all 5 translations have every key of English, non-empty strings, and matching signatures', () => {
     const problems: string[] = [];
-    for (const [name, { en, tr }] of CATALOGS) {
-      if (name.startsWith('test.')) continue;
-      walk(name, en, tr['de'], problems, []);
+    for (const lang of TRANSLATED_LANGUAGES) {
+      for (const [name, { en, tr }] of CATALOGS) {
+        if (name.startsWith('test.')) continue;
+        walk(`${lang}:${name}`, en, tr[lang], problems, []);
+      }
     }
     expect(problems).toEqual([]);
+  });
+
+  it('phrase books cover every source key in all 5 translations', () => {
+    const themeBook = PHRASEBOOKS.get('themeLabels');
+    expect(themeBook).toBeDefined();
+    for (const lang of TRANSLATED_LANGUAGES) {
+      const dict = themeBook?.[lang] ?? {};
+      for (const source of THEME_LABEL_SOURCES) {
+        expect(dict[source]?.trim(), `${lang} themeLabels "${source}"`).toBeTruthy();
+      }
+    }
   });
 
   it('translates the texts: what is the same in both languages is on the list', () => {
@@ -228,11 +247,12 @@ describe('translation catalogs (prompt 017)', () => {
     expect([...new Set(same)].sort()).toEqual([]);
   });
 
-  it('names every action and group in both languages', () => {
-    for (const lang of ['en', 'de'] as const) {
+  it('names every action and group in all 6 languages', () => {
+    for (const lang of LANGUAGES) {
       setLanguage(lang);
-      for (const action of ACTIONS) expect(actionLabel(action.id), action.id).toBeTruthy();
-      for (const group of ACTION_GROUPS) expect(groupLabel(group), group).toBeTruthy();
+      for (const action of ACTIONS)
+        expect(actionLabel(action.id), `${lang}:${action.id}`).toBeTruthy();
+      for (const group of ACTION_GROUPS) expect(groupLabel(group), `${lang}:${group}`).toBeTruthy();
     }
   });
 });

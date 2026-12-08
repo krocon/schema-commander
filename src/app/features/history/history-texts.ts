@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { HISTORY_DE } from './history-texts.de';
+import { HISTORY_ES } from './history-texts.es';
+import { HISTORY_FR } from './history-texts.fr';
+import { HISTORY_PL } from './history-texts.pl';
+import { HISTORY_RU } from './history-texts.ru';
 
 /** Texts of the history: dialog and sidebar view (prompts 010, 016). English is the source. */
 export const HISTORY_EN = {
@@ -39,4 +43,10 @@ export const HISTORY_EN = {
   rows: (n: number) => (n === 1 ? '1 row' : `${n} rows`),
 };
 
-export const HISTORY_TEXTS = translatable('history', HISTORY_EN, { de: HISTORY_DE });
+export const HISTORY_TEXTS = translatable('history', HISTORY_EN, {
+  de: HISTORY_DE,
+  fr: HISTORY_FR,
+  es: HISTORY_ES,
+  pl: HISTORY_PL,
+  ru: HISTORY_RU,
+});

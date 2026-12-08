@@ -1,0 +1,71 @@
+import type { Translation } from '../../core/i18n/i18n';
+import type { COMPARE_EN } from './compare-texts';
+
+const n = (count: number, one: string, many: string) =>
+  count === 1 ? `1 ${one}` : `${count.toLocaleString('es')} ${many}`;
+
+export const COMPARE_ES: Translation<typeof COMPARE_EN> = {
+  title: 'Comparar esquemas',
+  left: 'Izquierda',
+  right: 'Derecha',
+  connection: 'Conexión',
+  schema: 'Esquema',
+  chooseConnection: '– elegir –',
+  loadSnapshot: 'Cargar instantánea…',
+  saveSnapshot: 'Guardar como instantánea…',
+  snapshotFile: 'Instantánea de un esquema',
+  snapshotOf: (schema, tables, views) =>
+    `Instantánea de ${schema}: ${n(tables, 'tabla', 'tablas')}, ${n(views, 'vista', 'vistas')}`,
+  notASnapshot: 'Este archivo no es una instantánea de un esquema.',
+  compare: 'Comparar',
+  comparing: 'Leyendo ambos esquemas…',
+  failed: (why) => `La comparación falló: ${why}`,
+  summary: (onlyLeft, onlyRight, different, same) =>
+    `Solo izquierda: ${onlyLeft} · solo derecha: ${onlyRight} · diferentes: ${different} · iguales: ${same}`,
+  noDifferences: 'Sin diferencias.',
+  onlyDifferences: 'Solo diferencias',
+  kind: 'Tipo',
+  allKinds: 'todos',
+  object: 'Objeto',
+  stateHeading: 'Estado',
+  find: 'Buscar un objeto',
+  kinds: {
+    table: 'Tabla',
+    column: 'Columna',
+    primaryKey: 'Clave primaria',
+    index: 'Índice',
+    key: 'Clave foránea',
+    check: 'Restricción CHECK',
+    view: 'Vista',
+    routine: 'Rutina',
+    trigger: 'Disparador',
+  },
+  states: {
+    same: 'igual',
+    onlyLeft: 'solo izquierda',
+    onlyRight: 'solo derecha',
+    different: 'diferente',
+  },
+  pick: (label) => `Incluir ${label} en el script`,
+  pickAll: 'todos',
+  pickNone: 'ninguno',
+  items: 'Objetos',
+  definitions: (label) => `Definiciones de ${label}`,
+  nothingThere: '(no existe)',
+  scriptRight: 'Script: igualar derecha a izquierda',
+  scriptLeft: 'Script: igualar izquierda a derecha',
+  scriptHint:
+    'El script se abre en una pestaña. Nada se ejecuta automáticamente; los pasos que pueden perder datos aparecen comentados.',
+  scriptTitle: (schema) => `Migración de ${schema}`,
+  markRename: 'Estos dos son el mismo (renombrado)',
+  renames: 'Renombrados',
+  renameLine: (table, from, to) => (table ? `${table}: ${from} → ${to}` : `${from} → ${to}`),
+  removeRename: (from) => `Deshacer el renombrado de ${from}`,
+  report: 'Guardar informe…',
+  reportTitle: (left, right) => `Esquemas comparados: ${left} y ${right}`,
+  saved: (file) => `Guardado como ${file}.`,
+  saveFailed: 'No se pudo escribir el archivo.',
+  readFailed: 'No se pudo leer el archivo.',
+  close: 'Cerrar',
+  needBoth: 'Elija un esquema o una instantánea en ambos lados.',
+};

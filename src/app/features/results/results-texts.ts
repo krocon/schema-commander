@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { RESULTS_DE } from './results-texts.de';
+import { RESULTS_ES } from './results-texts.es';
+import { RESULTS_FR } from './results-texts.fr';
+import { RESULTS_PL } from './results-texts.pl';
+import { RESULTS_RU } from './results-texts.ru';
 
 /** Texts of the result grid and of copying from it (prompts 006, 009). English is the source. */
 export const RESULTS_EN = {
@@ -32,4 +36,10 @@ export const RESULTS_EN = {
   copiedText: 'Copied.',
 };
 
-export const RESULTS_TEXTS = translatable('results', RESULTS_EN, { de: RESULTS_DE });
+export const RESULTS_TEXTS = translatable('results', RESULTS_EN, {
+  de: RESULTS_DE,
+  fr: RESULTS_FR,
+  es: RESULTS_ES,
+  pl: RESULTS_PL,
+  ru: RESULTS_RU,
+});

@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { MENU_DE } from './menu-texts.de';
+import { MENU_ES } from './menu-texts.es';
+import { MENU_FR } from './menu-texts.fr';
+import { MENU_PL } from './menu-texts.pl';
+import { MENU_RU } from './menu-texts.ru';
 
 /** Texts of the menu bar (prompt 018). The entries themselves are the names of the actions. */
 export const MENU_EN = {
@@ -46,4 +50,10 @@ export const MENU_EN = {
   },
 };
 
-export const MENU_TEXTS = translatable('menus', MENU_EN, { de: MENU_DE });
+export const MENU_TEXTS = translatable('menus', MENU_EN, {
+  de: MENU_DE,
+  fr: MENU_FR,
+  es: MENU_ES,
+  pl: MENU_PL,
+  ru: MENU_RU,
+});

@@ -126,7 +126,15 @@ export const SETTINGS_DE: Translation<typeof SETTINGS_EN> = {
     showSystemSchemas: '',
   },
   choices: {
-    language: { system: 'Wie das System', en: 'English', de: 'Deutsch' },
+    language: {
+      system: 'System',
+      de: 'Deutsch',
+      en: 'English',
+      fr: 'Français',
+      es: 'Español',
+      pl: 'Polski',
+      ru: 'Русский',
+    },
     editorLineNumbers: { absolute: 'Absolut', relative: 'Relativ zum Cursor', off: 'Aus' },
     completionKeywordCase: { upper: 'SELECT', lower: 'select' },
     formatKeywordCase: { upper: 'SELECT', lower: 'select', preserve: 'Wie geschrieben' },

@@ -1,0 +1,42 @@
+import type { Translation } from '../i18n/i18n';
+import type { KEYMAP_EN } from './keymap-texts';
+
+export const KEYMAP_ES: Translation<typeof KEYMAP_EN> = {
+  mods: { ctrl: 'Ctrl', alt: 'Alt', shift: 'Mayús' },
+  keys: {
+    Enter: 'Intro',
+    Backspace: 'Retroceso',
+    Delete: 'Supr',
+    Insert: 'Ins',
+    Escape: 'Esc',
+    Tab: 'Tab',
+    Home: 'Inicio',
+    End: 'Fin',
+    PageUp: 'RePág',
+    PageDown: 'AvPág',
+    Space: 'Espacio',
+    ContextMenu: 'Tecla Menú',
+    NumpadDecimal: 'Num,',
+  },
+  macQuit: 'Salir en el menú de macOS',
+  macHide: 'Ocultar en el menú de macOS',
+  macHideOthers: 'Ocultar otros en el menú de macOS',
+  macMinimize: 'Minimizar en el menú de macOS',
+  macFullScreen: 'Pantalla completa en el menú de macOS',
+  macAppSwitch: 'el selector de aplicaciones de macOS',
+  macSpotlight: 'Spotlight de macOS',
+  closeWindow: 'cierra la ventana',
+  appSwitch: 'el selector de aplicaciones',
+  textEditing: 'la edición en campos de texto y en el editor',
+  ownBindings: 'atajos propios',
+  defaults: 'predeterminados',
+  notAList: (action, where) => `«${action}» (${where}): no es una lista de atajos, omitido.`,
+  invalidShortcut: (raw, action, where) => `«${raw}» no es un atajo válido (${action}, ${where}).`,
+  reserved: (shortcut, action, why) => `${shortcut} para «${action}» está reservado: ${why}.`,
+  unknownInDefaults: (id) => `Acción desconocida «${id}» en los valores predeterminados.`,
+  unknownInOwn: (id) => `Acción desconocida «${id}» en tus atajos propios, omitida.`,
+  conflict: (shortcut, owner, loser) => `${shortcut} pertenece a «${owner}», «${loser}» lo pierde.`,
+  hidesChord: (first, chord) => `${first} por sí solo oculta la secuencia ${chord}.`,
+  startNotice: (n) =>
+    `Atajos de teclado: ${n === 1 ? '1 aviso' : `${n} avisos`}, consulta «Editar atajos de teclado».`,
+};

@@ -67,7 +67,12 @@ export type SettingDef = { readonly key: SettingKey; readonly group: GroupId } &
 
 /** The schema of the dialog: which setting, where, and what it may be. Bounds as in `mergeSettings`. */
 export const SETTING_DEFS: readonly SettingDef[] = [
-  { key: 'language', group: 'general', kind: 'choice', values: ['system', 'en', 'de'] },
+  {
+    key: 'language',
+    group: 'general',
+    kind: 'choice',
+    values: ['system', 'de', 'en', 'fr', 'es', 'pl', 'ru'],
+  },
   { key: 'updateCheck', group: 'general', kind: 'bool' },
   { key: 'editorFontFamily', group: 'editor', kind: 'text', maxLength: 120 },
   { key: 'editorFontSize', group: 'editor', kind: 'number', min: 8, max: 40, step: 1 },

@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { ACCESS_DE } from './access-texts.de';
+import { ACCESS_ES } from './access-texts.es';
+import { ACCESS_FR } from './access-texts.fr';
+import { ACCESS_PL } from './access-texts.pl';
+import { ACCESS_RU } from './access-texts.ru';
 
 /** Texts of users, roles and rights (prompt 047). English is the source. */
 export const ACCESS_EN = {
@@ -109,4 +113,10 @@ export const ACCESS_EN = {
 };
 
 export type AccessTexts = typeof ACCESS_EN;
-export const ACCESS_TEXTS = translatable('access', ACCESS_EN, { de: ACCESS_DE });
+export const ACCESS_TEXTS = translatable('access', ACCESS_EN, {
+  de: ACCESS_DE,
+  fr: ACCESS_FR,
+  es: ACCESS_ES,
+  pl: ACCESS_PL,
+  ru: ACCESS_RU,
+});

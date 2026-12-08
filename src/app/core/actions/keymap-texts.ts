@@ -1,5 +1,9 @@
 import { translatable } from '../i18n/i18n';
 import { KEYMAP_DE } from './keymap-texts.de';
+import { KEYMAP_ES } from './keymap-texts.es';
+import { KEYMAP_FR } from './keymap-texts.fr';
+import { KEYMAP_PL } from './keymap-texts.pl';
+import { KEYMAP_RU } from './keymap-texts.ru';
 
 /** Texts of the keymap (prompt 002): names of keys, why a shortcut is reserved, notices of the merge. */
 export const KEYMAP_EN = {
@@ -48,4 +52,10 @@ export const KEYMAP_EN = {
     `Keyboard shortcuts: ${n === 1 ? '1 notice' : `${n} notices`}, see “Edit keyboard shortcuts”.`,
 };
 
-export const KEYMAP_TEXTS = translatable('keymap', KEYMAP_EN, { de: KEYMAP_DE });
+export const KEYMAP_TEXTS = translatable('keymap', KEYMAP_EN, {
+  de: KEYMAP_DE,
+  fr: KEYMAP_FR,
+  es: KEYMAP_ES,
+  pl: KEYMAP_PL,
+  ru: KEYMAP_RU,
+});

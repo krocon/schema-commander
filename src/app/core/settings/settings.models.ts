@@ -1,4 +1,5 @@
 import { COMMON_TEXTS } from '../i18n/common-texts';
+import { Language, isLanguage } from '../i18n/i18n';
 import { DEFAULT_SELECTION, ThemeSelection, sanitizeSelection } from '../theme/theme.models';
 
 /** What the app remembers over a restart (`settings.json` in the app's config folder). */
@@ -187,7 +188,7 @@ export interface OwnSnippet {
 export const MAX_SNIPPETS = 300;
 export const MAX_SNIPPET_BODY = 8000;
 
-export type LanguageSetting = 'system' | 'en' | 'de';
+export type LanguageSetting = 'system' | Language;
 export type LineNumbers = 'absolute' | 'relative' | 'off';
 export const NULL_TEXTS = ['NULL', '∅', '(null)', ''] as const;
 /** Fonts are names for CSS: letters, digits, blanks, commas, quotes, hyphens. */
@@ -373,7 +374,7 @@ export function mergeSettings(saved: unknown): Settings {
       : (d[key] as number);
   };
   return {
-    language: s['language'] === 'en' || s['language'] === 'de' ? s['language'] : 'system',
+    language: isLanguage(s['language']) ? s['language'] : 'system',
     editorFontFamily:
       typeof s['editorFontFamily'] === 'string' && FONT.test(s['editorFontFamily'])
         ? s['editorFontFamily'].trim()

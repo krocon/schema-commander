@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { THEME_PICKER_DE } from './theme-picker-texts.de';
+import { THEME_PICKER_ES } from './theme-picker-texts.es';
+import { THEME_PICKER_FR } from './theme-picker-texts.fr';
+import { THEME_PICKER_PL } from './theme-picker-texts.pl';
+import { THEME_PICKER_RU } from './theme-picker-texts.ru';
 
 /** Texts of the colour scheme picker (prompt 020). */
 export const THEME_PICKER_EN = {
@@ -30,4 +34,8 @@ export const THEME_PICKER_EN = {
 
 export const THEME_PICKER_TEXTS = translatable('themePicker', THEME_PICKER_EN, {
   de: THEME_PICKER_DE,
+  fr: THEME_PICKER_FR,
+  es: THEME_PICKER_ES,
+  pl: THEME_PICKER_PL,
+  ru: THEME_PICKER_RU,
 });

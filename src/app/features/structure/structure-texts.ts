@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { STRUCTURE_DE } from './structure-texts.de';
+import { STRUCTURE_ES } from './structure-texts.es';
+import { STRUCTURE_FR } from './structure-texts.fr';
+import { STRUCTURE_PL } from './structure-texts.pl';
+import { STRUCTURE_RU } from './structure-texts.ru';
 
 /** Texts of the structure editor (prompt 043). English is the source. */
 export const STRUCTURE_EN = {
@@ -105,4 +109,10 @@ export const STRUCTURE_EN = {
 };
 
 export type StructureTexts = typeof STRUCTURE_EN;
-export const STRUCTURE_TEXTS = translatable('structure', STRUCTURE_EN, { de: STRUCTURE_DE });
+export const STRUCTURE_TEXTS = translatable('structure', STRUCTURE_EN, {
+  de: STRUCTURE_DE,
+  fr: STRUCTURE_FR,
+  es: STRUCTURE_ES,
+  pl: STRUCTURE_PL,
+  ru: STRUCTURE_RU,
+});

@@ -1,0 +1,51 @@
+import type { Translation } from '../../core/i18n/i18n';
+import type { VALUE_EN } from './value-texts';
+
+export const VALUE_FR: Translation<typeof VALUE_EN> = {
+  panel: 'Valeur de la cellule',
+  none: 'Choisissez une cellule : toute sa valeur s’affiche ici.',
+  reading: 'Lecture…',
+  nullValue: 'NULL – la cellule n’a pas de valeur.',
+  unreadable: (type) => `Le pilote ne peut pas lire les valeurs de type ${type}.`,
+  view: 'Affichage',
+  views: {
+    text: 'Texte',
+    json: 'JSON',
+    xml: 'XML',
+    hex: 'Hex',
+    image: 'Image',
+    number: 'Nombre',
+    date: 'Date',
+  },
+  wrap: 'Retour à la ligne',
+  copy: 'Copier',
+  save: 'Enregistrer…',
+  saveTitle: 'Enregistrer la valeur',
+  loadWhole: (size) => `Lire toute la valeur (${size})`,
+  loading: (percent) => `Lecture de la valeur… ${percent} %`,
+  layingOut: (percent) => `Mise en forme… ${percent} %`,
+  partial: (shown, total) => `Les premiers ${shown} sur ${total} sont affichés.`,
+  hexPartial: (shown, total) =>
+    `Les premiers ${shown} sur ${total} sont affichés ; « Enregistrer… » écrit l’ensemble.`,
+  tooLarge: (total) =>
+    `${total} sont trop volumineux pour être affichés ; « Enregistrer… » écrit la valeur dans un fichier.`,
+  bytes: (size) => `${size}, binaire`,
+  textSize: (chars, size) => `${chars} caractères, ${size} (UTF-8)`,
+  textSizeOpen: (size) => `${size} (UTF-8)`,
+  image: (mime, width, height) => `${mime}, ${width} × ${height}`,
+  imageAlt: (column) => `Image dans la colonne ${column}`,
+  imageBroken:
+    'Les données indiquent une image, mais elle ne peut pas être affichée. Elle est présentée sous forme d’octets.',
+  copied: 'La valeur a été copiée.',
+  saved: (size) => `La valeur a été enregistrée (${size}).`,
+  decimal: 'Décimal',
+  hex: 'Hexadécimal',
+  binary: 'Binaire',
+  utc: 'UTC',
+  local: 'Local',
+  epoch: 'Secondes depuis 1970',
+  weekday: 'Jour de la semaine',
+  days: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
+  noZone: 'La valeur n’a pas de fuseau horaire : c’est une heure d’horloge, pas un instant précis.',
+  width: 'Largeur du panneau de valeur',
+};

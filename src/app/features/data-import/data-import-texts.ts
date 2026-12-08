@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { DATA_IMPORT_DE } from './data-import-texts.de';
+import { DATA_IMPORT_ES } from './data-import-texts.es';
+import { DATA_IMPORT_FR } from './data-import-texts.fr';
+import { DATA_IMPORT_PL } from './data-import-texts.pl';
+import { DATA_IMPORT_RU } from './data-import-texts.ru';
 
 const rows = (n: number) => (n === 1 ? '1 row' : `${n.toLocaleString('en')} rows`);
 
@@ -101,4 +105,8 @@ export const DATA_IMPORT_EN = {
 
 export const DATA_IMPORT_TEXTS = translatable('data-import', DATA_IMPORT_EN, {
   de: DATA_IMPORT_DE,
+  fr: DATA_IMPORT_FR,
+  es: DATA_IMPORT_ES,
+  pl: DATA_IMPORT_PL,
+  ru: DATA_IMPORT_RU,
 });

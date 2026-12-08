@@ -1,0 +1,51 @@
+import type { Translation } from '../../core/i18n/i18n';
+import type { VALUE_EN } from './value-texts';
+
+export const VALUE_ES: Translation<typeof VALUE_EN> = {
+  panel: 'Valor de la celda',
+  none: 'Elige una celda: aquí se muestra su valor completo.',
+  reading: 'Leyendo…',
+  nullValue: 'NULL – la celda no tiene valor.',
+  unreadable: (type) => `El controlador no puede leer valores de tipo ${type}.`,
+  view: 'Vista',
+  views: {
+    text: 'Texto',
+    json: 'JSON',
+    xml: 'XML',
+    hex: 'Hex',
+    image: 'Imagen',
+    number: 'Número',
+    date: 'Fecha',
+  },
+  wrap: 'Ajustar líneas',
+  copy: 'Copiar',
+  save: 'Guardar…',
+  saveTitle: 'Guardar el valor',
+  loadWhole: (size) => `Leer el valor completo (${size})`,
+  loading: (percent) => `Leyendo el valor… ${percent} %`,
+  layingOut: (percent) => `Formateando… ${percent} %`,
+  partial: (shown, total) => `Se muestran los primeros ${shown} de ${total}.`,
+  hexPartial: (shown, total) =>
+    `Se muestran los primeros ${shown} de ${total}; «Guardar…» escribe el contenido completo.`,
+  tooLarge: (total) =>
+    `${total} es demasiado grande para mostrarlo; «Guardar…» escribe el valor en un archivo.`,
+  bytes: (size) => `${size}, binario`,
+  textSize: (chars, size) => `${chars} caracteres, ${size} (UTF-8)`,
+  textSizeOpen: (size) => `${size} (UTF-8)`,
+  image: (mime, width, height) => `${mime}, ${width} × ${height}`,
+  imageAlt: (column) => `Imagen en la columna ${column}`,
+  imageBroken:
+    'Los datos indican que es una imagen, pero no se puede dibujar. Se muestra como bytes.',
+  copied: 'El valor se ha copiado.',
+  saved: (size) => `El valor se ha guardado (${size}).`,
+  decimal: 'Decimal',
+  hex: 'Hexadecimal',
+  binary: 'Binario',
+  utc: 'UTC',
+  local: 'Local',
+  epoch: 'Segundos desde 1970',
+  weekday: 'Día de la semana',
+  days: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+  noZone: 'El valor no tiene zona horaria: representa una hora del reloj, no un instante exacto.',
+  width: 'Ancho del panel de valor',
+};

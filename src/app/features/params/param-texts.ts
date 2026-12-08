@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { PARAM_DE } from './param-texts.de';
+import { PARAM_ES } from './param-texts.es';
+import { PARAM_FR } from './param-texts.fr';
+import { PARAM_PL } from './param-texts.pl';
+import { PARAM_RU } from './param-texts.ru';
 
 /** Texts of the parameters of statements (prompt 025). English is the source. */
 export const PARAM_EN = {
@@ -45,4 +49,10 @@ export const PARAM_EN = {
   with: (values: string) => `with ${values}`,
 };
 
-export const PARAM_TEXTS = translatable('params', PARAM_EN, { de: PARAM_DE });
+export const PARAM_TEXTS = translatable('params', PARAM_EN, {
+  de: PARAM_DE,
+  fr: PARAM_FR,
+  es: PARAM_ES,
+  pl: PARAM_PL,
+  ru: PARAM_RU,
+});

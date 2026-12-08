@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { CONNECTION_DE } from './connection-texts.de';
+import { CONNECTION_ES } from './connection-texts.es';
+import { CONNECTION_FR } from './connection-texts.fr';
+import { CONNECTION_PL } from './connection-texts.pl';
+import { CONNECTION_RU } from './connection-texts.ru';
 
 /** Texts of the connection list and of the password dialog (prompts 003, 014). English is the source. */
 export const CONNECTION_EN = {
@@ -41,4 +45,10 @@ export const CONNECTION_EN = {
   passwordNotStored: 'It is not stored.',
 };
 
-export const CONNECTION_TEXTS = translatable('connections', CONNECTION_EN, { de: CONNECTION_DE });
+export const CONNECTION_TEXTS = translatable('connections', CONNECTION_EN, {
+  de: CONNECTION_DE,
+  fr: CONNECTION_FR,
+  es: CONNECTION_ES,
+  pl: CONNECTION_PL,
+  ru: CONNECTION_RU,
+});

@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { UPDATE_DE } from './update-texts.de';
+import { UPDATE_ES } from './update-texts.es';
+import { UPDATE_FR } from './update-texts.fr';
+import { UPDATE_PL } from './update-texts.pl';
+import { UPDATE_RU } from './update-texts.ru';
 
 /** Texts of the update check. English is the source. */
 export const UPDATE_EN = {
@@ -24,4 +28,10 @@ export const UPDATE_EN = {
   availableHint: 'A newer version of Schema Commander has been released',
 };
 
-export const UPDATE_TEXTS = translatable('update', UPDATE_EN, { de: UPDATE_DE });
+export const UPDATE_TEXTS = translatable('update', UPDATE_EN, {
+  de: UPDATE_DE,
+  fr: UPDATE_FR,
+  es: UPDATE_ES,
+  pl: UPDATE_PL,
+  ru: UPDATE_RU,
+});

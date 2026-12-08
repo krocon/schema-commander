@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { STATS_DE } from './stats-texts.de';
+import { STATS_ES } from './stats-texts.es';
+import { STATS_FR } from './stats-texts.fr';
+import { STATS_PL } from './stats-texts.pl';
+import { STATS_RU } from './stats-texts.ru';
 
 /** Texts of the figures of a selection (prompt 028). English is the source. */
 export const STATS_EN = {
@@ -44,4 +48,10 @@ export const STATS_EN = {
   close: 'Close',
 };
 
-export const STATS_TEXTS = translatable('stats', STATS_EN, { de: STATS_DE });
+export const STATS_TEXTS = translatable('stats', STATS_EN, {
+  de: STATS_DE,
+  fr: STATS_FR,
+  es: STATS_ES,
+  pl: STATS_PL,
+  ru: STATS_RU,
+});

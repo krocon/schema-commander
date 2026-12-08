@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { FIND_DE } from './find-texts.de';
+import { FIND_ES } from './find-texts.es';
+import { FIND_FR } from './find-texts.fr';
+import { FIND_PL } from './find-texts.pl';
+import { FIND_RU } from './find-texts.ru';
 
 /** Texts of searching in a result and of the column list (prompt 029). English is the source. */
 export const FIND_EN = {
@@ -47,4 +51,10 @@ export const FIND_EN = {
   columnCount: (shown: number, all: number) => `${shown} of ${all} shown`,
 };
 
-export const FIND_TEXTS = translatable('find', FIND_EN, { de: FIND_DE });
+export const FIND_TEXTS = translatable('find', FIND_EN, {
+  de: FIND_DE,
+  fr: FIND_FR,
+  es: FIND_ES,
+  pl: FIND_PL,
+  ru: FIND_RU,
+});

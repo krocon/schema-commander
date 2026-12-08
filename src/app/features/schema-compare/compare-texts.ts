@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { COMPARE_DE } from './compare-texts.de';
+import { COMPARE_ES } from './compare-texts.es';
+import { COMPARE_FR } from './compare-texts.fr';
+import { COMPARE_PL } from './compare-texts.pl';
+import { COMPARE_RU } from './compare-texts.ru';
 
 const n = (count: number, one: string, many: string) =>
   count === 1 ? `1 ${one}` : `${count.toLocaleString('en')} ${many}`;
@@ -72,4 +76,10 @@ export const COMPARE_EN = {
   needBoth: 'Choose a schema or a snapshot on both sides.',
 };
 
-export const COMPARE_TEXTS = translatable('compare', COMPARE_EN, { de: COMPARE_DE });
+export const COMPARE_TEXTS = translatable('compare', COMPARE_EN, {
+  de: COMPARE_DE,
+  fr: COMPARE_FR,
+  es: COMPARE_ES,
+  pl: COMPARE_PL,
+  ru: COMPARE_RU,
+});

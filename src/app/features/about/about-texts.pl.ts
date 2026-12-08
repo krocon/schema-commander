@@ -1,0 +1,30 @@
+import type { Translation } from '../../core/i18n/i18n';
+import type { ABOUT_EN } from './about-texts';
+
+export const ABOUT_PL: Translation<typeof ABOUT_EN> = {
+  title: 'O programie Schema Commander',
+  tagline: 'Klient SQL obsługiwany z klawiatury',
+  version: 'Wersja',
+  crateMismatch: (crate: string) => `Pakiet Rust ${crate}`,
+  build: 'Kompilacja',
+  buildDebug: 'deweloperska',
+  buildRelease: 'wydanie',
+  platform: 'Platforma',
+  webview: 'WebView',
+  tauri: 'Tauri',
+  author: 'Autor',
+  license: 'Licencja',
+  licenseValue: 'MIT',
+  source: 'Kod źródłowy',
+  os: { macos: 'macOS', windows: 'Windows', linux: 'Linux' },
+  noBackend: 'Szczegóły kompilacji są dostępne tylko w aplikacji desktopowej.',
+  loading: 'Wczytywanie…',
+  copy: 'Kopiuj diagnostykę',
+  copied: 'Skopiowano do schowka.',
+  copyFailed: 'Nie udało się skopiować.',
+  showNotices: 'Licencje zewnętrzne',
+  hideNotices: 'Ukryj licencje',
+  noticesLabel: 'Licencje komponentów zewnętrznych',
+  noticesFailed: 'Nie udało się odczytać tekstów licencji.',
+  close: 'Zamknij',
+};

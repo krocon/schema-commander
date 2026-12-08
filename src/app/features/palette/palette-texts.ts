@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { PALETTE_DE } from './palette-texts.de';
+import { PALETTE_ES } from './palette-texts.es';
+import { PALETTE_FR } from './palette-texts.fr';
+import { PALETTE_PL } from './palette-texts.pl';
+import { PALETTE_RU } from './palette-texts.ru';
 
 /** Texts of the command palette (prompt 002). */
 export const PALETTE_EN = {
@@ -47,4 +51,10 @@ export const PALETTE_EN = {
   },
 };
 
-export const PALETTE_TEXTS = translatable('palette', PALETTE_EN, { de: PALETTE_DE });
+export const PALETTE_TEXTS = translatable('palette', PALETTE_EN, {
+  de: PALETTE_DE,
+  fr: PALETTE_FR,
+  es: PALETTE_ES,
+  pl: PALETTE_PL,
+  ru: PALETTE_RU,
+});

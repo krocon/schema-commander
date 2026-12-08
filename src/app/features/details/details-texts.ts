@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { DETAILS_DE } from './details-texts.de';
+import { DETAILS_ES } from './details-texts.es';
+import { DETAILS_FR } from './details-texts.fr';
+import { DETAILS_PL } from './details-texts.pl';
+import { DETAILS_RU } from './details-texts.ru';
 
 /** Texts of the object details (prompt 019). English is the source. */
 export const DETAILS_EN = {
@@ -110,4 +114,10 @@ export const DETAILS_EN = {
   },
 };
 
-export const DETAILS_TEXTS = translatable('details', DETAILS_EN, { de: DETAILS_DE });
+export const DETAILS_TEXTS = translatable('details', DETAILS_EN, {
+  de: DETAILS_DE,
+  fr: DETAILS_FR,
+  es: DETAILS_ES,
+  pl: DETAILS_PL,
+  ru: DETAILS_RU,
+});

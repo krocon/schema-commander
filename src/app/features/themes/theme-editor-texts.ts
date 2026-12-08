@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { THEME_EDITOR_DE } from './theme-editor-texts.de';
+import { THEME_EDITOR_ES } from './theme-editor-texts.es';
+import { THEME_EDITOR_FR } from './theme-editor-texts.fr';
+import { THEME_EDITOR_PL } from './theme-editor-texts.pl';
+import { THEME_EDITOR_RU } from './theme-editor-texts.ru';
 
 /** Texts of the scheme editor (design 001) and of its pure logic. */
 export const THEME_EDITOR_EN = {
@@ -40,4 +44,8 @@ export const THEME_EDITOR_EN = {
 
 export const THEME_EDITOR_TEXTS = translatable('themeEditor', THEME_EDITOR_EN, {
   de: THEME_EDITOR_DE,
+  fr: THEME_EDITOR_FR,
+  es: THEME_EDITOR_ES,
+  pl: THEME_EDITOR_PL,
+  ru: THEME_EDITOR_RU,
 });

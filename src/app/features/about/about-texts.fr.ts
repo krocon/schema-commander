@@ -1,0 +1,30 @@
+import type { Translation } from '../../core/i18n/i18n';
+import type { ABOUT_EN } from './about-texts';
+
+export const ABOUT_FR: Translation<typeof ABOUT_EN> = {
+  title: 'À propos de Schema Commander',
+  tagline: 'Un client SQL pensé pour le clavier',
+  version: 'Version',
+  crateMismatch: (crate: string) => `Crate Rust ${crate}`,
+  build: 'Compilation',
+  buildDebug: 'développement',
+  buildRelease: 'production',
+  platform: 'Plateforme',
+  webview: 'WebView',
+  tauri: 'Tauri',
+  author: 'Auteur',
+  license: 'Licence',
+  licenseValue: 'MIT',
+  source: 'Code source',
+  os: { macos: 'macOS', windows: 'Windows', linux: 'Linux' },
+  noBackend: 'Les détails de compilation ne sont disponibles que dans l’application de bureau.',
+  loading: 'Chargement…',
+  copy: 'Copier le diagnostic',
+  copied: 'Copié dans le presse-papiers.',
+  copyFailed: 'Impossible de copier.',
+  showNotices: 'Licences tierces',
+  hideNotices: 'Masquer les licences',
+  noticesLabel: 'Licences des composants tiers',
+  noticesFailed: 'Les textes des licences n’ont pas pu être lus.',
+  close: 'Fermer',
+};

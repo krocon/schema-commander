@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { ROW_FORM_DE } from './row-form-texts.de';
+import { ROW_FORM_ES } from './row-form-texts.es';
+import { ROW_FORM_FR } from './row-form-texts.fr';
+import { ROW_FORM_PL } from './row-form-texts.pl';
+import { ROW_FORM_RU } from './row-form-texts.ru';
 
 /** Texts of the row form (prompt 040). English is the source. */
 export const ROW_FORM_EN = {
@@ -35,4 +39,10 @@ export const ROW_FORM_EN = {
   failed: (why: string) => `The row could not be read: ${why}`,
 };
 
-export const ROW_FORM_TEXTS = translatable('row-form', ROW_FORM_EN, { de: ROW_FORM_DE });
+export const ROW_FORM_TEXTS = translatable('row-form', ROW_FORM_EN, {
+  de: ROW_FORM_DE,
+  fr: ROW_FORM_FR,
+  es: ROW_FORM_ES,
+  pl: ROW_FORM_PL,
+  ru: ROW_FORM_RU,
+});

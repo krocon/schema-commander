@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { COMPARE_DE } from './compare-texts.de';
+import { COMPARE_ES } from './compare-texts.es';
+import { COMPARE_FR } from './compare-texts.fr';
+import { COMPARE_PL } from './compare-texts.pl';
+import { COMPARE_RU } from './compare-texts.ru';
 
 /** Texts of comparing two results (prompt 041). English is the source. */
 export const COMPARE_EN = {
@@ -60,4 +64,10 @@ export const COMPARE_EN = {
 };
 
 export type CompareTexts = typeof COMPARE_EN;
-export const COMPARE_TEXTS = translatable('result-compare', COMPARE_EN, { de: COMPARE_DE });
+export const COMPARE_TEXTS = translatable('result-compare', COMPARE_EN, {
+  de: COMPARE_DE,
+  fr: COMPARE_FR,
+  es: COMPARE_ES,
+  pl: COMPARE_PL,
+  ru: COMPARE_RU,
+});

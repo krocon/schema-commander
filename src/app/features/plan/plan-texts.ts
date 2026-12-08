@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { PLAN_DE } from './plan-texts.de';
+import { PLAN_ES } from './plan-texts.es';
+import { PLAN_FR } from './plan-texts.fr';
+import { PLAN_PL } from './plan-texts.pl';
+import { PLAN_RU } from './plan-texts.ru';
 
 /** Texts of the execution plan (prompt 039). English is the source. */
 export const PLAN_EN = {
@@ -54,4 +58,10 @@ export const PLAN_EN = {
   analyzeYes: 'Run and roll back',
 };
 
-export const PLAN_TEXTS = translatable('plan', PLAN_EN, { de: PLAN_DE });
+export const PLAN_TEXTS = translatable('plan', PLAN_EN, {
+  de: PLAN_DE,
+  fr: PLAN_FR,
+  es: PLAN_ES,
+  pl: PLAN_PL,
+  ru: PLAN_RU,
+});

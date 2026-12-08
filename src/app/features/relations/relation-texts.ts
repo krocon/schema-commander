@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { RELATION_DE } from './relation-texts.de';
+import { RELATION_ES } from './relation-texts.es';
+import { RELATION_FR } from './relation-texts.fr';
+import { RELATION_PL } from './relation-texts.pl';
+import { RELATION_RU } from './relation-texts.ru';
 
 /** Texts of following foreign keys (prompt 030). English is the source. */
 export const RELATION_EN = {
@@ -51,4 +55,10 @@ export const RELATION_EN = {
   remove: (text: string) => `Remove ${text}`,
 };
 
-export const RELATION_TEXTS = translatable('relations', RELATION_EN, { de: RELATION_DE });
+export const RELATION_TEXTS = translatable('relations', RELATION_EN, {
+  de: RELATION_DE,
+  fr: RELATION_FR,
+  es: RELATION_ES,
+  pl: RELATION_PL,
+  ru: RELATION_RU,
+});

@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { SETTINGS_DE } from './settings-texts.de';
+import { SETTINGS_ES } from './settings-texts.es';
+import { SETTINGS_FR } from './settings-texts.fr';
+import { SETTINGS_PL } from './settings-texts.pl';
+import { SETTINGS_RU } from './settings-texts.ru';
 
 /** Texts of the settings dialog (prompt 017). English is the source. */
 export const SETTINGS_EN = {
@@ -125,7 +129,15 @@ export const SETTINGS_EN = {
     showSystemSchemas: '',
   },
   choices: {
-    language: { system: 'As the system', en: 'English', de: 'Deutsch' },
+    language: {
+      system: 'System',
+      de: 'Deutsch',
+      en: 'English',
+      fr: 'Français',
+      es: 'Español',
+      pl: 'Polski',
+      ru: 'Русский',
+    },
     editorLineNumbers: { absolute: 'Absolute', relative: 'Relative to the caret', off: 'Off' },
     completionKeywordCase: { upper: 'SELECT', lower: 'select' },
     formatKeywordCase: { upper: 'SELECT', lower: 'select', preserve: 'As written' },
@@ -138,4 +150,10 @@ export const SETTINGS_EN = {
   },
 };
 
-export const SETTINGS_TEXTS = translatable('settings', SETTINGS_EN, { de: SETTINGS_DE });
+export const SETTINGS_TEXTS = translatable('settings', SETTINGS_EN, {
+  de: SETTINGS_DE,
+  fr: SETTINGS_FR,
+  es: SETTINGS_ES,
+  pl: SETTINGS_PL,
+  ru: SETTINGS_RU,
+});

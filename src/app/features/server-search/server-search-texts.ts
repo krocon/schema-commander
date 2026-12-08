@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { SERVER_SEARCH_DE } from './server-search-texts.de';
+import { SERVER_SEARCH_ES } from './server-search-texts.es';
+import { SERVER_SEARCH_FR } from './server-search-texts.fr';
+import { SERVER_SEARCH_PL } from './server-search-texts.pl';
+import { SERVER_SEARCH_RU } from './server-search-texts.ru';
 
 const n = (count: number, one: string, many: string) =>
   count === 1 ? `1 ${one}` : `${count.toLocaleString('en')} ${many}`;
@@ -75,4 +79,8 @@ export const SERVER_SEARCH_EN = {
 
 export const SERVER_SEARCH_TEXTS = translatable('server-search', SERVER_SEARCH_EN, {
   de: SERVER_SEARCH_DE,
+  fr: SERVER_SEARCH_FR,
+  es: SERVER_SEARCH_ES,
+  pl: SERVER_SEARCH_PL,
+  ru: SERVER_SEARCH_RU,
 });

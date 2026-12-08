@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { GUARD_DE } from './guard-texts.de';
+import { GUARD_ES } from './guard-texts.es';
+import { GUARD_FR } from './guard-texts.fr';
+import { GUARD_PL } from './guard-texts.pl';
+import { GUARD_RU } from './guard-texts.ru';
 
 /** Texts of the question before guarded statements run (prompt 012). English is the source. */
 export const GUARD_EN = {
@@ -29,4 +33,10 @@ export const GUARD_EN = {
   run: 'Run',
 };
 
-export const GUARD_TEXTS = translatable('guard', GUARD_EN, { de: GUARD_DE });
+export const GUARD_TEXTS = translatable('guard', GUARD_EN, {
+  de: GUARD_DE,
+  fr: GUARD_FR,
+  es: GUARD_ES,
+  pl: GUARD_PL,
+  ru: GUARD_RU,
+});

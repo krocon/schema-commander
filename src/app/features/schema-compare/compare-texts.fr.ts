@@ -1,0 +1,71 @@
+import type { Translation } from '../../core/i18n/i18n';
+import type { COMPARE_EN } from './compare-texts';
+
+const n = (count: number, one: string, many: string) =>
+  count <= 1 ? `${count} ${one}` : `${count.toLocaleString('fr')} ${many}`;
+
+export const COMPARE_FR: Translation<typeof COMPARE_EN> = {
+  title: 'Comparer des schémas',
+  left: 'Gauche',
+  right: 'Droite',
+  connection: 'Connexion',
+  schema: 'Schéma',
+  chooseConnection: '– choisir –',
+  loadSnapshot: 'Charger un instantané…',
+  saveSnapshot: 'Enregistrer comme instantané…',
+  snapshotFile: 'Instantané d’un schéma',
+  snapshotOf: (schema, tables, views) =>
+    `Instantané de ${schema} : ${n(tables, 'table', 'tables')}, ${n(views, 'vue', 'vues')}`,
+  notASnapshot: 'Ce fichier n’est pas un instantané de schéma.',
+  compare: 'Comparer',
+  comparing: 'Lecture des deux schémas…',
+  failed: (why) => `La comparaison a échoué : ${why}`,
+  summary: (onlyLeft, onlyRight, different, same) =>
+    `À gauche uniquement : ${onlyLeft} · à droite uniquement : ${onlyRight} · différents : ${different} · identiques : ${same}`,
+  noDifferences: 'Aucune différence.',
+  onlyDifferences: 'Différences uniquement',
+  kind: 'Type',
+  allKinds: 'tous',
+  object: 'Objet',
+  stateHeading: 'État',
+  find: 'Rechercher un objet',
+  kinds: {
+    table: 'Table',
+    column: 'Colonne',
+    primaryKey: 'Clé primaire',
+    index: 'Index',
+    key: 'Clé étrangère',
+    check: 'Contrainte CHECK',
+    view: 'Vue',
+    routine: 'Routine',
+    trigger: 'Déclencheur',
+  },
+  states: {
+    same: 'identique',
+    onlyLeft: 'à gauche uniquement',
+    onlyRight: 'à droite uniquement',
+    different: 'différent',
+  },
+  pick: (label) => `Inclure ${label} dans le script`,
+  pickAll: 'tous',
+  pickNone: 'aucun',
+  items: 'Objets',
+  definitions: (label) => `Définitions de ${label}`,
+  nothingThere: '(absent)',
+  scriptRight: 'Script : rendre la droite identique à la gauche',
+  scriptLeft: 'Script : rendre la gauche identique à la droite',
+  scriptHint:
+    'Le script s’ouvre dans un onglet. Rien ne s’exécute automatiquement ; les étapes risquant de perdre des données sont en commentaire.',
+  scriptTitle: (schema) => `Migration de ${schema}`,
+  markRename: 'Ces deux éléments n’en font qu’un (renommé)',
+  renames: 'Renommés',
+  renameLine: (table, from, to) => (table ? `${table} : ${from} → ${to}` : `${from} → ${to}`),
+  removeRename: (from) => `Annuler le renommage de ${from}`,
+  report: 'Enregistrer le rapport…',
+  reportTitle: (left, right) => `Schémas comparés : ${left} et ${right}`,
+  saved: (file) => `Enregistré sous ${file}.`,
+  saveFailed: 'Impossible d’écrire le fichier.',
+  readFailed: 'Impossible de lire le fichier.',
+  close: 'Fermer',
+  needBoth: 'Choisissez un schéma ou un instantané des deux côtés.',
+};

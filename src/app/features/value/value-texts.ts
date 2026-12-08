@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { VALUE_DE } from './value-texts.de';
+import { VALUE_ES } from './value-texts.es';
+import { VALUE_FR } from './value-texts.fr';
+import { VALUE_PL } from './value-texts.pl';
+import { VALUE_RU } from './value-texts.ru';
 
 /** Texts of the value panel (prompt 026). English is the source. */
 export const VALUE_EN = {
@@ -50,4 +54,10 @@ export const VALUE_EN = {
   width: 'Width of the value panel',
 };
 
-export const VALUE_TEXTS = translatable('value', VALUE_EN, { de: VALUE_DE });
+export const VALUE_TEXTS = translatable('value', VALUE_EN, {
+  de: VALUE_DE,
+  fr: VALUE_FR,
+  es: VALUE_ES,
+  pl: VALUE_PL,
+  ru: VALUE_RU,
+});

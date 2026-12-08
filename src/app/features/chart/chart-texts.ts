@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { CHART_DE } from './chart-texts.de';
+import { CHART_ES } from './chart-texts.es';
+import { CHART_FR } from './chart-texts.fr';
+import { CHART_PL } from './chart-texts.pl';
+import { CHART_RU } from './chart-texts.ru';
 
 /** Texts of the chart of a result (prompt 042). English is the source. */
 export const CHART_EN = {
@@ -60,4 +64,10 @@ export const CHART_EN = {
 };
 
 export type ChartTexts = typeof CHART_EN;
-export const CHART_TEXTS = translatable('chart', CHART_EN, { de: CHART_DE });
+export const CHART_TEXTS = translatable('chart', CHART_EN, {
+  de: CHART_DE,
+  fr: CHART_FR,
+  es: CHART_ES,
+  pl: CHART_PL,
+  ru: CHART_RU,
+});

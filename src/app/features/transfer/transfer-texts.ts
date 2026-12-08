@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { TRANSFER_DE } from './transfer-texts.de';
+import { TRANSFER_ES } from './transfer-texts.es';
+import { TRANSFER_FR } from './transfer-texts.fr';
+import { TRANSFER_PL } from './transfer-texts.pl';
+import { TRANSFER_RU } from './transfer-texts.ru';
 
 /** Texts of copying tables between connections (prompt 045). English is the source. */
 export const TRANSFER_EN = {
@@ -79,4 +83,10 @@ export const TRANSFER_EN = {
 };
 
 export type TransferTexts = typeof TRANSFER_EN;
-export const TRANSFER_TEXTS = translatable('transfer', TRANSFER_EN, { de: TRANSFER_DE });
+export const TRANSFER_TEXTS = translatable('transfer', TRANSFER_EN, {
+  de: TRANSFER_DE,
+  fr: TRANSFER_FR,
+  es: TRANSFER_ES,
+  pl: TRANSFER_PL,
+  ru: TRANSFER_RU,
+});

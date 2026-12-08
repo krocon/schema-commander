@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { CONNECTION_DIALOG_DE } from './connection-dialog-texts.de';
+import { CONNECTION_DIALOG_ES } from './connection-dialog-texts.es';
+import { CONNECTION_DIALOG_FR } from './connection-dialog-texts.fr';
+import { CONNECTION_DIALOG_PL } from './connection-dialog-texts.pl';
+import { CONNECTION_DIALOG_RU } from './connection-dialog-texts.ru';
 
 /** Texts of the connection dialog and of its checks (prompts 003, 012, 014, 015). English is the source. */
 export const CONNECTION_DIALOG_EN = {
@@ -128,4 +132,8 @@ export const CONNECTION_DIALOG_EN = {
 
 export const CONNECTION_DIALOG_TEXTS = translatable('connectionDialog', CONNECTION_DIALOG_EN, {
   de: CONNECTION_DIALOG_DE,
+  fr: CONNECTION_DIALOG_FR,
+  es: CONNECTION_DIALOG_ES,
+  pl: CONNECTION_DIALOG_PL,
+  ru: CONNECTION_DIALOG_RU,
 });

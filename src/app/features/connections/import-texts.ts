@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { IMPORT_DE } from './import-texts.de';
+import { IMPORT_ES } from './import-texts.es';
+import { IMPORT_FR } from './import-texts.fr';
+import { IMPORT_PL } from './import-texts.pl';
+import { IMPORT_RU } from './import-texts.ru';
 
 /** Texts of the import of connections (prompt 015). English is the source. */
 export const IMPORT_EN = {
@@ -50,4 +54,10 @@ export const IMPORT_EN = {
   pathMissing: 'The path of the file is missing.',
 };
 
-export const IMPORT_TEXTS = translatable('connectionImport', IMPORT_EN, { de: IMPORT_DE });
+export const IMPORT_TEXTS = translatable('connectionImport', IMPORT_EN, {
+  de: IMPORT_DE,
+  fr: IMPORT_FR,
+  es: IMPORT_ES,
+  pl: IMPORT_PL,
+  ru: IMPORT_RU,
+});

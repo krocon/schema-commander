@@ -4,7 +4,7 @@
   The rows between the keymap markers are written by `node site/build.mjs` from the action catalog and the
   keymaps of the app – do not edit them here.
 -->
-<html lang="en">
+<html lang="en" data-i18n-page="keyboard">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,46 +14,59 @@
 <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="Keyboard and questions – Schema Commander">
+<meta property="og:description" content="All default keyboard shortcuts of Schema Commander for macOS, Windows and Linux, plus answers to common questions.">
 <meta property="og:image" content="img/icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="site.css">
+<script src="i18n.js" defer></script>
 <script src="site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the content</a>
+<a class="skip" href="#main" data-i18n="common.skip">Skip to the content</a>
 
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="index.html"><img src="img/icon.png" width="30" height="30" alt=""><span>Schema Commander</span></a>
-    <nav class="nav-links" aria-label="Pages">
-      <a href="features.html">Features</a>
-      <a href="databases.html">Databases</a>
-      <a href="ai.html">AI control</a>
-      <a href="keyboard.html" aria-current="page">Keyboard</a>
+    <nav class="nav-links" aria-label="Pages" data-i18n-aria-label="common.navAria">
+      <a href="features.html" data-i18n="common.navFeatures">Features</a>
+      <a href="databases.html" data-i18n="common.navDatabases">Databases</a>
+      <a href="ai.html" data-i18n="common.navAi">AI control</a>
+      <a href="keyboard.html" aria-current="page" data-i18n="common.navKeyboard">Keyboard</a>
       <a class="gh" href="https://github.com/krocon/schema-commander">GitHub</a>
-      <a class="btn btn-primary btn-sm" href="https://github.com/krocon/schema-commander/releases">Download</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/krocon/schema-commander/releases" data-i18n="common.navDownload">Download</a>
     </nav>
+    <div class="lang-switcher">
+      <label for="site-lang-select" class="sr-only" data-i18n="common.langLabel">Language</label>
+      <select id="site-lang-select" class="lang-select">
+        <option value="en" lang="en">English</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="es" lang="es">Español</option>
+        <option value="pl" lang="pl">Polski</option>
+        <option value="ru" lang="ru">Русский</option>
+      </select>
+    </div>
   </div>
 </header>
 
 <main id="main">
   <section class="sub-hero" id="top" style="--hue:var(--kw)">
     <div class="wrap">
-      <p class="eyebrow reveal"><b class="kw">SHOW</b> keys</p>
-      <h1 class="h1 split">Hands on the keys.</h1>
-      <p class="lead reveal">Every function of the app is an action. An action has a name, a place in the menu, an entry in the command palette (<kbd>Cmd/Ctrl+Shift+P</kbd>) and a shortcut you can change.</p>
+      <p class="eyebrow reveal"><b class="kw">SHOW</b> <span data-i18n="kb.heroEyebrow">keys</span></p>
+      <h1 class="h1 split" data-i18n="kb.heroTitle">Hands on the keys.</h1>
+      <p class="lead reveal" data-i18n="kb.heroLead">Every function of the app is an action. An action has a name, a place in the menu, an entry in the command palette (<kbd>Cmd/Ctrl+Shift+P</kbd>) and a shortcut you can change.</p>
     </div>
   </section>
 
   <section class="sec-tight" id="shortcuts">
     <div class="wrap">
-      <p class="eyebrow reveal"><b class="kw kw-ok">DEFAULT</b> shortcuts per system</p>
-      <h2 class="h2 split">The defaults.</h2>
-      <p class="lead reveal">Two strokes in a row are a chord: <kbd>⌘K</kbd> <kbd>⌘X</kbd> means press one, then the other. Change any of them in the shortcut editor, <kbd>Cmd/Ctrl+K</kbd> <kbd>Cmd/Ctrl+S</kbd>. The keys of the editor itself (copy, paste, undo, find) stay with the editor.</p>
-      <input class="filter reveal" type="search" placeholder="Filter … try “plan” or “result”" aria-label="Filter the shortcuts" data-filter="#keymap tbody tr" data-none="#keymap-none" autocomplete="off" spellcheck="false">
+      <p class="eyebrow reveal"><b class="kw kw-ok">DEFAULT</b> <span data-i18n="kb.shortcutsEyebrow">shortcuts per system</span></p>
+      <h2 class="h2 split" data-i18n="kb.shortcutsHeading">The defaults.</h2>
+      <p class="lead reveal" data-i18n="kb.shortcutsLead">Two strokes in a row are a chord: <kbd>⌘K</kbd> <kbd>⌘X</kbd> means press one, then the other. Change any of them in the shortcut editor, <kbd>Cmd/Ctrl+K</kbd> <kbd>Cmd/Ctrl+S</kbd>. The keys of the editor itself (copy, paste, undo, find) stay with the editor.</p>
+      <input class="filter reveal" type="search" placeholder="Filter … try “plan” or “result”" data-i18n-placeholder="kb.filterPlaceholder" aria-label="Filter the shortcuts" data-i18n-aria-label="kb.filterAria" data-filter="#keymap tbody tr" data-none="#keymap-none" autocomplete="off" spellcheck="false">
       <div class="table-scroll reveal">
         <table id="keymap">
-          <thead><tr><th scope="col">Action</th><th scope="col">macOS</th><th scope="col">Windows · Linux</th></tr></thead>
+          <thead><tr><th scope="col" data-i18n="kb.colAction">Action</th><th scope="col">macOS</th><th scope="col">Windows · Linux</th></tr></thead>
           <tbody>
             <!-- keymap:start -->
             <tr class="group-row"><th colspan="3" scope="colgroup">Query</th></tr>
@@ -157,56 +170,56 @@
           </tbody>
         </table>
       </div>
-      <p class="note" id="keymap-none" hidden>No shortcut matches. The action may exist without a default key: look in the command palette.</p>
-      <p class="note reveal">Actions without a default shortcut are not listed. They are all in the command palette and in the menu.</p>
+      <p class="note" id="keymap-none" hidden data-i18n="kb.none">No shortcut matches. The action may exist without a default key: look in the command palette.</p>
+      <p class="note reveal" data-i18n="kb.note">Actions without a default shortcut are not listed. They are all in the command palette and in the menu.</p>
     </div>
   </section>
 
   <section class="sec sec-line" id="widgets">
     <div class="wrap">
-      <p class="eyebrow reveal"><b class="kw">WITH</b> focus</p>
-      <h2 class="h2 split">Where a key acts.</h2>
-      <p class="lead reveal">A shortcut never surprises you in the wrong place: plain keys do not reach an action while you type, and the grid has keys of its own.</p>
+      <p class="eyebrow reveal"><b class="kw">WITH</b> <span data-i18n="kb.widgetsEyebrow">focus</span></p>
+      <h2 class="h2 split" data-i18n="kb.widgetsHeading">Where a key acts.</h2>
+      <p class="lead reveal" data-i18n="kb.widgetsLead">A shortcut never surprises you in the wrong place: plain keys do not reach an action while you type, and the grid has keys of its own.</p>
       <div class="minis">
-        <article class="card reveal"><span class="glyph">editor</span><h3>In the SQL editor</h3><p>Copy, cut, paste, select all, undo, find (<kbd>Cmd/Ctrl+F</kbd>, <kbd>F3</kbd>) and completion (<kbd>Ctrl+Space</kbd>) belong to the editor. Plain keys and AltGr characters are always text.</p></article>
-        <article class="card reveal" style="--d:1"><span class="glyph">grid</span><h3>In a result</h3><p>Arrows, <kbd>Shift</kbd> + arrows for a range, <kbd>Cmd/Ctrl+F</kbd> searches the result (not the editor), <kbd>F2</kbd> edits a cell, <kbd>F4</kbd> follows a foreign key.</p></article>
-        <article class="card reveal" style="--d:2"><span class="glyph">tree · menu · dialog</span><h3>In lists, menus, dialogs</h3><p>Trees, menus, list boxes and splitters follow the ARIA authoring practices: arrows, <kbd>Home</kbd>, <kbd>End</kbd>, type to find, <kbd>Esc</kbd> closes.</p></article>
+        <article class="card reveal"><span class="glyph" data-i18n="kb.w1Glyph">editor</span><h3 data-i18n="kb.w1Title">In the SQL editor</h3><p data-i18n="kb.w1Desc">Copy, cut, paste, select all, undo, find (<kbd>Cmd/Ctrl+F</kbd>, <kbd>F3</kbd>) and completion (<kbd>Ctrl+Space</kbd>) belong to the editor. Plain keys and AltGr characters are always text.</p></article>
+        <article class="card reveal" style="--d:1"><span class="glyph" data-i18n="kb.w2Glyph">grid</span><h3 data-i18n="kb.w2Title">In a result</h3><p data-i18n="kb.w2Desc">Arrows, <kbd>Shift</kbd> + arrows for a range, <kbd>Cmd/Ctrl+F</kbd> searches the result (not the editor), <kbd>F2</kbd> edits a cell, <kbd>F4</kbd> follows a foreign key.</p></article>
+        <article class="card reveal" style="--d:2"><span class="glyph" data-i18n="kb.w3Glyph">tree · menu · dialog</span><h3 data-i18n="kb.w3Title">In lists, menus, dialogs</h3><p data-i18n="kb.w3Desc">Trees, menus, list boxes and splitters follow the ARIA authoring practices: arrows, <kbd>Home</kbd>, <kbd>End</kbd>, type to find, <kbd>Esc</kbd> closes.</p></article>
       </div>
     </div>
   </section>
 
   <section class="sec sec-line" id="questions">
     <div class="wrap">
-      <p class="eyebrow reveal"><b class="kw kw-fn">EXPLAIN</b> questions</p>
-      <h2 class="h2 split">Asked before.</h2>
+      <p class="eyebrow reveal"><b class="kw kw-fn">EXPLAIN</b> <span data-i18n="kb.faqEyebrow">questions</span></p>
+      <h2 class="h2 split" data-i18n="kb.faqHeading">Asked before.</h2>
       <div class="faq">
         <details>
-          <summary>Where are my passwords?</summary>
-          <p>In the keychain of your system (Keychain on macOS, Credential Manager on Windows, the Secret Service on Linux), or nowhere: a connection can ask each time. The file with the connection profiles never holds a secret, and neither does an export of them.</p>
+          <summary data-i18n="kb.faq1Q">Where are my passwords?</summary>
+          <p data-i18n="kb.faq1P">In the keychain of your system (Keychain on macOS, Credential Manager on Windows, the Secret Service on Linux), or nowhere: a connection can ask each time. The file with the connection profiles never holds a secret, and neither does an export of them.</p>
         </details>
         <details>
-          <summary>Does the app send anything anywhere?</summary>
-          <p>No. There is no account, no telemetry and no update check. The app talks to the databases you connect it to, and to an SSH server if you set up a tunnel. The AI control is off until you switch it on, and then it listens on this computer only.</p>
+          <summary data-i18n="kb.faq2Q">Does the app send anything anywhere?</summary>
+          <p data-i18n="kb.faq2P">No. There is no account, no telemetry and no update check. The app talks to the databases you connect it to, and to an SSH server if you set up a tunnel. The AI control is off until you switch it on, and then it listens on this computer only.</p>
         </details>
         <details>
-          <summary>What happens to my text when the app crashes?</summary>
-          <p>Every tab is backed up a moment after you type. After a restart or a crash the tabs are there again, with their text, their connection and the caret. That is why nothing asks “save?”. A tab that is a <code>.sql</code> file is saved to it with <kbd>Cmd/Ctrl+S</kbd> and keeps its encoding.</p>
+          <summary data-i18n="kb.faq3Q">What happens to my text when the app crashes?</summary>
+          <p data-i18n="kb.faq3P">Every tab is backed up a moment after you type. After a restart or a crash the tabs are there again, with their text, their connection and the caret. That is why nothing asks “save?”. A tab that is a <code>.sql</code> file is saved to it with <kbd>Cmd/Ctrl+S</kbd> and keeps its encoding.</p>
         </details>
         <details>
-          <summary>Can I break production by accident?</summary>
-          <p>Less easily. Give the connection a protection level: “ask” puts a question before everything that is not reading, “read only” runs nothing else. The statement is classified in the backend, not by the window. Editing data, importing, copying tables and changing structure all go through the same check.</p>
+          <summary data-i18n="kb.faq4Q">Can I break production by accident?</summary>
+          <p data-i18n="kb.faq4P">Less easily. Give the connection a protection level: “ask” puts a question before everything that is not reading, “read only” runs nothing else. The statement is classified in the backend, not by the window. Editing data, importing, copying tables and changing structure all go through the same check.</p>
         </details>
         <details>
-          <summary>How large may a result be?</summary>
-          <p>Results are kept by the backend, first in memory and above a limit in a file, with limits you can set. The grid asks for the rows on screen. Sorting, filtering, searching and the figures of a selection work on the stored result without running the statement again.</p>
+          <summary data-i18n="kb.faq5Q">How large may a result be?</summary>
+          <p data-i18n="kb.faq5P">Results are kept by the backend, first in memory and above a limit in a file, with limits you can set. The grid asks for the rows on screen. Sorting, filtering, searching and the figures of a selection work on the stored result without running the statement again.</p>
         </details>
         <details>
-          <summary>Why does macOS or Windows warn me when I open the app?</summary>
-          <p>The packages are not signed yet, so the system does not know the publisher. On macOS, open the app once with a right click and “Open”. On Windows, choose “More info” and “Run anyway”. The source of every release is the tag on GitHub; the packages are built there by a public workflow.</p>
+          <summary data-i18n="kb.faq6Q">Why does macOS or Windows warn me when I open the app?</summary>
+          <p data-i18n="kb.faq6P">The packages are not signed yet, so the system does not know the publisher. On macOS, open the app once with a right click and “Open”. On Windows, choose “More info” and “Run anyway”. The source of every release is the tag on GitHub; the packages are built there by a public workflow.</p>
         </details>
         <details>
-          <summary>What is it built with?</summary>
-          <p>Tauri 2 with a Rust backend and an Angular window. The SQL editor is <a href="https://krocon.de/products/editlicious/">editlicious</a>, the grids are the <a href="https://gui.expert">GuiExpert Table</a>. Every package carries the licences of what is inside; Help → About shows them.</p>
+          <summary data-i18n="kb.faq7Q">What is it built with?</summary>
+          <p data-i18n="kb.faq7P">Tauri 2 with a Rust backend and an Angular window. The SQL editor is <a href="https://krocon.de/products/editlicious/">editlicious</a>, the grids are the <a href="https://gui.expert">GuiExpert Table</a>. Every package carries the licences of what is inside; Help → About shows them.</p>
         </details>
       </div>
     </div>
@@ -215,12 +228,12 @@
   <section class="cta sec-line" id="get">
     <div class="wrap">
       <p class="prompt reveal">SELECT * FROM your_database;</p>
-      <h2 class="h2 split">Run it.</h2>
+      <h2 class="h2 split" data-i18n="common.ctaHeading">Run it.</h2>
       <div class="actions reveal">
-        <a class="btn btn-primary" href="https://github.com/krocon/schema-commander/releases">Download from GitHub</a>
-        <a class="btn btn-ghost" href="features.html">All features</a>
+        <a class="btn btn-primary" href="https://github.com/krocon/schema-commander/releases" data-i18n="common.ctaDownloadGh">Download from GitHub</a>
+        <a class="btn btn-ghost" href="features.html" data-i18n="common.allFeatures">All features</a>
       </div>
-      <p class="note reveal">Free and open source under the MIT license. The packages are not signed yet.</p>
+      <p class="note reveal" data-i18n="common.ctaNote">Free and open source under the MIT license. The packages are not signed yet.</p>
     </div>
   </section>
 </main>
@@ -228,12 +241,12 @@
 <footer>
   <div class="wrap">
     <ul>
-      <li><a href="https://github.com/krocon/schema-commander">Source on GitHub</a></li>
-      <li><a href="https://github.com/krocon/schema-commander/issues">Report a problem</a></li>
-      <li><a href="https://github.com/krocon/schema-commander/blob/main/LICENSE">MIT license</a></li>
-      <li><a href="https://krocon.de">Imprint and privacy (krocon.de)</a></li>
+      <li><a href="https://github.com/krocon/schema-commander" data-i18n="common.footerGithub">Source on GitHub</a></li>
+      <li><a href="https://github.com/krocon/schema-commander/issues" data-i18n="common.footerIssues">Report a problem</a></li>
+      <li><a href="https://github.com/krocon/schema-commander/blob/main/LICENSE" data-i18n="common.footerLicense">MIT license</a></li>
+      <li><a href="https://krocon.de" data-i18n="common.footerImprint">Imprint and privacy (krocon.de)</a></li>
     </ul>
-    <p>© Marc Kronberg. This page sets no cookies and loads nothing from other servers.</p>
+    <p data-i18n="common.footerPrivacy">© Marc Kronberg. This page sets no cookies and loads nothing from other servers.</p>
   </div>
 </footer>
 </body>

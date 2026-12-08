@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { FILTER_DE } from './filter-texts.de';
+import { FILTER_ES } from './filter-texts.es';
+import { FILTER_FR } from './filter-texts.fr';
+import { FILTER_PL } from './filter-texts.pl';
+import { FILTER_RU } from './filter-texts.ru';
 
 /** Texts of sorting and filtering (prompt 027). English is the source. */
 export const FILTER_EN = {
@@ -57,4 +61,10 @@ export const FILTER_EN = {
   notAValue: 'The value of this cell is too long or binary: it cannot be filtered by.',
 };
 
-export const FILTER_TEXTS = translatable('filter', FILTER_EN, { de: FILTER_DE });
+export const FILTER_TEXTS = translatable('filter', FILTER_EN, {
+  de: FILTER_DE,
+  fr: FILTER_FR,
+  es: FILTER_ES,
+  pl: FILTER_PL,
+  ru: FILTER_RU,
+});

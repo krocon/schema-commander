@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { SCHEMA_DE } from './schema-texts.de';
+import { SCHEMA_ES } from './schema-texts.es';
+import { SCHEMA_FR } from './schema-texts.fr';
+import { SCHEMA_PL } from './schema-texts.pl';
+import { SCHEMA_RU } from './schema-texts.ru';
 
 /** Texts of the schema tree (prompt 008). English is the source. */
 export const SCHEMA_EN = {
@@ -55,4 +59,10 @@ export const SCHEMA_EN = {
   condition: 'condition',
 };
 
-export const SCHEMA_TEXTS = translatable('schema', SCHEMA_EN, { de: SCHEMA_DE });
+export const SCHEMA_TEXTS = translatable('schema', SCHEMA_EN, {
+  de: SCHEMA_DE,
+  fr: SCHEMA_FR,
+  es: SCHEMA_ES,
+  pl: SCHEMA_PL,
+  ru: SCHEMA_RU,
+});

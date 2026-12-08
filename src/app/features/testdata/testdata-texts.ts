@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { TESTDATA_DE } from './testdata-texts.de';
+import { TESTDATA_ES } from './testdata-texts.es';
+import { TESTDATA_FR } from './testdata-texts.fr';
+import { TESTDATA_PL } from './testdata-texts.pl';
+import { TESTDATA_RU } from './testdata-texts.ru';
 
 /** Texts of test data (prompt 049). English is the source. */
 export const TESTDATA_EN = {
@@ -96,4 +100,10 @@ export const TESTDATA_EN = {
 };
 
 export type TestdataTexts = typeof TESTDATA_EN;
-export const TESTDATA_TEXTS = translatable('testdata', TESTDATA_EN, { de: TESTDATA_DE });
+export const TESTDATA_TEXTS = translatable('testdata', TESTDATA_EN, {
+  de: TESTDATA_DE,
+  fr: TESTDATA_FR,
+  es: TESTDATA_ES,
+  pl: TESTDATA_PL,
+  ru: TESTDATA_RU,
+});

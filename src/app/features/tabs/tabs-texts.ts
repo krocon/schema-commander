@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { TABS_DE } from './tabs-texts.de';
+import { TABS_ES } from './tabs-texts.es';
+import { TABS_FR } from './tabs-texts.fr';
+import { TABS_PL } from './tabs-texts.pl';
+import { TABS_RU } from './tabs-texts.ru';
 
 /** Texts of the query tabs: pane, runs, transactions, files (prompts 004, 005, 013). English is the source. */
 export const TABS_EN = {
@@ -88,4 +92,10 @@ export const TABS_EN = {
     `${file} was saved as UTF-8: the previous encoding cannot represent every character of the text.`,
 };
 
-export const TABS_TEXTS = translatable('tabs', TABS_EN, { de: TABS_DE });
+export const TABS_TEXTS = translatable('tabs', TABS_EN, {
+  de: TABS_DE,
+  fr: TABS_FR,
+  es: TABS_ES,
+  pl: TABS_PL,
+  ru: TABS_RU,
+});

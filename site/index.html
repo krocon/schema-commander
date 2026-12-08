@@ -4,7 +4,7 @@
   (copied by `node site/build.mjs`). No web fonts, no trackers, no external requests. The pictures are scenes
   drawn in HTML with the tokens of the app; the swatches between the scheme markers are written by the build.
 -->
-<html lang="en">
+<html lang="en" data-i18n-page="index">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,42 +20,54 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="site.css">
+<script src="i18n.js" defer></script>
 <script src="site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the content</a>
+<a class="skip" href="#main" data-i18n="common.skip">Skip to the content</a>
 
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="index.html" aria-current="page"><img src="img/icon.png" width="30" height="30" alt=""><span>Schema Commander</span></a>
-    <nav class="nav-links" aria-label="Pages">
-      <a href="features.html">Features</a>
-      <a href="databases.html">Databases</a>
-      <a href="ai.html">AI control</a>
-      <a href="keyboard.html">Keyboard</a>
+    <nav class="nav-links" aria-label="Pages" data-i18n-aria-label="common.navAria">
+      <a href="features.html" data-i18n="common.navFeatures">Features</a>
+      <a href="databases.html" data-i18n="common.navDatabases">Databases</a>
+      <a href="ai.html" data-i18n="common.navAi">AI control</a>
+      <a href="keyboard.html" data-i18n="common.navKeyboard">Keyboard</a>
       <a class="gh" href="https://github.com/krocon/schema-commander">GitHub</a>
-      <a class="btn btn-primary btn-sm" href="https://github.com/krocon/schema-commander/releases">Download</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/krocon/schema-commander/releases" data-i18n="common.navDownload">Download</a>
     </nav>
+    <div class="lang-switcher">
+      <label for="site-lang-select" class="sr-only" data-i18n="common.langLabel">Language</label>
+      <select id="site-lang-select" class="lang-select">
+        <option value="en" lang="en">English</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="es" lang="es">Español</option>
+        <option value="pl" lang="pl">Polski</option>
+        <option value="ru" lang="ru">Русский</option>
+      </select>
+    </div>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" id="top">
     <div class="wrap">
-      <p class="eyebrow reveal"><b class="kw">SELECT</b> SQL client · macOS · Windows · Linux</p>
-      <h1 class="h1 split">Query. Read. Change. <span class="accent">Commit.</span></h1>
-      <p class="lead reveal" style="--d:3">A SQL client for people who keep their hands on the keys. <b>PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, ClickHouse, DuckDB and SQLite</b> in one window; results stay in the Rust backend and the grid fetches only the rows you look at.</p>
+      <p class="eyebrow reveal"><b class="kw">SELECT</b> <span data-i18n="index.heroEyebrow">SQL client · macOS · Windows · Linux</span></p>
+      <h1 class="h1 split" data-i18n="index.heroTitle">Query. Read. Change. <span class="accent">Commit.</span></h1>
+      <p class="lead reveal" style="--d:3" data-i18n="index.heroLead">A SQL client for people who keep their hands on the keys. <b>PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, ClickHouse, DuckDB and SQLite</b> in one window; results stay in the Rust backend and the grid fetches only the rows you look at.</p>
       <div class="actions reveal" style="--d:4">
         <a class="btn btn-primary" href="https://github.com/krocon/schema-commander/releases">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-          Download
+          <span data-i18n="common.navDownload">Download</span>
         </a>
-        <a class="btn btn-ghost" href="features.html">All features</a>
+        <a class="btn btn-ghost" href="features.html" data-i18n="common.allFeatures">All features</a>
       </div>
-      <p class="note reveal" style="--d:5">Free and open source (MIT). No account, no telemetry.</p>
+      <p class="note reveal" style="--d:5" data-i18n="index.heroNote">Free and open source (MIT). No account, no telemetry.</p>
 
       <div class="hero-stage reveal" style="--d:2">
-        <div class="win demo scene" id="demo" aria-label="Live demo of Schema Commander, simulated in your browser">
+        <div class="win demo scene" id="demo" aria-label="Live demo of Schema Commander, simulated in your browser" data-i18n-aria-label="index.demoAria">
           <div class="demo-tabs" aria-hidden="true">
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="tab on"><i></i><span>top-customers.sql</span></span>
@@ -71,57 +83,57 @@
               <button type="button" data-q="products" aria-pressed="false">products <small>6</small></button>
             </div>
             <div class="demo-work">
-              <pre class="code demo-editor" aria-label="The statement"><span><span class="k">SELECT</span> c.name, c.country, <span class="f">sum</span>(o.total) <span class="k">AS</span> revenue</span><span><span class="k">FROM</span>   customers c <span class="k">JOIN</span> orders o <span class="k">ON</span> o.customer_id = c.id</span><span><span class="k">GROUP  BY</span> c.name, c.country <span class="k">ORDER  BY</span> revenue <span class="k">DESC</span>;</span></pre>
+              <pre class="code demo-editor" aria-label="The statement" data-i18n-aria-label="index.demoEditorAria"><span><span class="k">SELECT</span> c.name, c.country, <span class="f">sum</span>(o.total) <span class="k">AS</span> revenue</span><span><span class="k">FROM</span>   customers c <span class="k">JOIN</span> orders o <span class="k">ON</span> o.customer_id = c.id</span><span><span class="k">GROUP  BY</span> c.name, c.country <span class="k">ORDER  BY</span> revenue <span class="k">DESC</span>;</span></pre>
               <div class="demo-bar">
-                <button class="dbtn run" type="button" data-act="run">Run <kbd>⌘↵</kbd></button>
-                <button class="dbtn" type="button" data-q="top" aria-pressed="true">Top customers</button>
-                <button class="dbtn" type="button" data-q="open" aria-pressed="false">Not shipped</button>
-                <button class="dbtn" type="button" data-q="month" aria-pressed="false">Revenue by month</button>
-                <input class="demo-filter" type="search" placeholder="Filter the result … try “se” or “open”" aria-label="Filter the rows of the demo result" autocomplete="off" spellcheck="false">
+                <button class="dbtn run" type="button" data-act="run" data-i18n="index.demoRun">Run <kbd>⌘↵</kbd></button>
+                <button class="dbtn" type="button" data-q="top" aria-pressed="true" data-i18n="index.demoTop">Top customers</button>
+                <button class="dbtn" type="button" data-q="open" aria-pressed="false" data-i18n="index.demoOpen">Not shipped</button>
+                <button class="dbtn" type="button" data-q="month" aria-pressed="false" data-i18n="index.demoMonth">Revenue by month</button>
+                <input class="demo-filter" type="search" placeholder="Filter the result … try “se” or “open”" data-i18n-placeholder="index.demoFilterPlaceholder" aria-label="Filter the rows of the demo result" data-i18n-aria-label="index.demoFilterAria" autocomplete="off" spellcheck="false">
               </div>
               <div class="demo-result">
-                <div class="demo-empty">No row matches the filter.</div>
+                <div class="demo-empty" data-i18n="index.demoEmpty">No row matches the filter.</div>
               </div>
               <div class="demo-status">
                 <span class="conn">shop · PostgreSQL</span>
                 <span data-hide>auto-commit</span>
                 <span data-rows>0 rows</span>
-                <span class="sp" data-stats>Mark cells: the status line adds them up</span>
+                <span class="sp" data-stats data-i18n="dynamic.demoSelectHint">Mark cells: the status line adds them up</span>
               </div>
             </div>
           </div>
         </div>
-        <p class="demo-hint"><span><b>Try it:</b> pick a statement or a table, click a column head to sort, drag over cells, type in the filter.</span><span>Simulated in your browser. The real one asks a real database.</span></p>
+        <p class="demo-hint"><span data-i18n="index.demoHintTry"><b>Try it:</b> pick a statement or a table, click a column head to sort, drag over cells, type in the filter.</span><span data-i18n="index.demoHintSim">Simulated in your browser. The real one asks a real database.</span></p>
       </div>
     </div>
   </section>
 
-  <div class="marquee sec-tight" aria-label="What it speaks" style="padding-block:18px;margin-top:clamp(56px,8vw,110px)">
+  <div class="marquee sec-tight" aria-label="What it speaks" data-i18n-aria-label="index.marqueeAria" style="padding-block:18px;margin-top:clamp(56px,8vw,110px)">
     <ul>
-      <li>PostgreSQL</li><li>MySQL</li><li>MariaDB</li><li>SQL Server</li><li>Oracle</li><li>ClickHouse</li><li>Trino</li><li>Firebird</li><li>BigQuery</li><li>Snowflake</li><li>Db2</li><li>libSQL · Turso</li><li>Cloudflare D1</li><li>DuckDB</li><li>SQLite</li><li>CockroachDB</li><li>TimescaleDB</li><li>YugabyteDB</li><li>Parquet</li><li>SSH tunnel</li><li>TLS with your own CA</li><li>CSV · TSV</li><li>JSON · NDJSON</li><li>Excel</li><li>Markdown</li><li>Mermaid · DBML</li><li>pg_dump · mysqldump</li><li>MCP</li>
-      <li aria-hidden="true">PostgreSQL</li><li aria-hidden="true">MySQL</li><li aria-hidden="true">MariaDB</li><li aria-hidden="true">SQL Server</li><li aria-hidden="true">Oracle</li><li aria-hidden="true">ClickHouse</li><li aria-hidden="true">Trino</li><li aria-hidden="true">Firebird</li><li aria-hidden="true">BigQuery</li><li aria-hidden="true">Snowflake</li><li aria-hidden="true">Db2</li><li aria-hidden="true">libSQL · Turso</li><li aria-hidden="true">Cloudflare D1</li><li aria-hidden="true">DuckDB</li><li aria-hidden="true">SQLite</li><li aria-hidden="true">CockroachDB</li><li aria-hidden="true">TimescaleDB</li><li aria-hidden="true">YugabyteDB</li><li aria-hidden="true">Parquet</li><li aria-hidden="true">SSH tunnel</li><li aria-hidden="true">TLS with your own CA</li><li aria-hidden="true">CSV · TSV</li><li aria-hidden="true">JSON · NDJSON</li><li aria-hidden="true">Excel</li><li aria-hidden="true">Markdown</li><li aria-hidden="true">Mermaid · DBML</li><li aria-hidden="true">pg_dump · mysqldump</li><li aria-hidden="true">MCP</li>
+      <li>PostgreSQL</li><li>MySQL</li><li>MariaDB</li><li>SQL Server</li><li>Oracle</li><li>ClickHouse</li><li>Trino</li><li>Firebird</li><li>BigQuery</li><li>Snowflake</li><li>Db2</li><li>libSQL · Turso</li><li>Cloudflare D1</li><li>DuckDB</li><li>SQLite</li><li>CockroachDB</li><li>TimescaleDB</li><li>YugabyteDB</li><li>Parquet</li><li data-i18n="index.marqueeSsh">SSH tunnel</li><li data-i18n="index.marqueeTls">TLS with your own CA</li><li>CSV · TSV</li><li>JSON · NDJSON</li><li>Excel</li><li>Markdown</li><li>Mermaid · DBML</li><li>pg_dump · mysqldump</li><li>MCP</li>
+      <li aria-hidden="true">PostgreSQL</li><li aria-hidden="true">MySQL</li><li aria-hidden="true">MariaDB</li><li aria-hidden="true">SQL Server</li><li aria-hidden="true">Oracle</li><li aria-hidden="true">ClickHouse</li><li aria-hidden="true">Trino</li><li aria-hidden="true">Firebird</li><li aria-hidden="true">BigQuery</li><li aria-hidden="true">Snowflake</li><li aria-hidden="true">Db2</li><li aria-hidden="true">libSQL · Turso</li><li aria-hidden="true">Cloudflare D1</li><li aria-hidden="true">DuckDB</li><li aria-hidden="true">SQLite</li><li aria-hidden="true">CockroachDB</li><li aria-hidden="true">TimescaleDB</li><li aria-hidden="true">YugabyteDB</li><li aria-hidden="true">Parquet</li><li aria-hidden="true" data-i18n="index.marqueeSsh">SSH tunnel</li><li aria-hidden="true" data-i18n="index.marqueeTls">TLS with your own CA</li><li aria-hidden="true">CSV · TSV</li><li aria-hidden="true">JSON · NDJSON</li><li aria-hidden="true">Excel</li><li aria-hidden="true">Markdown</li><li aria-hidden="true">Mermaid · DBML</li><li aria-hidden="true">pg_dump · mysqldump</li><li aria-hidden="true">MCP</li>
     </ul>
   </div>
 
   <section class="sec" id="numbers">
     <div class="wrap">
-      <p class="eyebrow reveal"><b class="kw kw-num">COUNT</b> what is in the box</p>
-      <h2 class="h2 split">The rows stay in Rust. The window shows a slice.</h2>
-      <p class="lead reveal">A result is stored by the backend, in memory and above a limit on disk. Sorting, filtering, searching, adding up and comparing happen there, so the window never holds more than it paints.</p>
+      <p class="eyebrow reveal"><b class="kw kw-num">COUNT</b> <span data-i18n="index.numbersEyebrow">what is in the box</span></p>
+      <h2 class="h2 split" data-i18n="index.numbersHeading">The rows stay in Rust. The window shows a slice.</h2>
+      <p class="lead reveal" data-i18n="index.numbersLead">A result is stored by the backend, in memory and above a limit on disk. Sorting, filtering, searching, adding up and comparing happen there, so the window never holds more than it paints.</p>
       <div class="stats reveal">
-        <div class="stat"><b data-count="11">11</b><span>kinds of database the drivers are tested against</span></div>
-        <div class="stat"><b data-count="183">183</b><span>actions, each with a shortcut you can change</span></div>
-        <div class="stat"><b data-count="17">17</b><span>colour schemes, all WCAG AA, and your own</span></div>
-        <div class="stat"><b data-count="0">0</b><span>times the app asks “save?”: every text is backed up</span></div>
+        <div class="stat"><b data-count="11">11</b><span data-i18n="index.stat1">kinds of database the drivers are tested against</span></div>
+        <div class="stat" data-i18n-stat-label="index.stat2"><b data-count="184">184</b><span>actions, each with a shortcut you can change</span></div>
+        <div class="stat"><b data-count="17">17</b><span data-i18n="index.stat3">colour schemes, all WCAG AA, and your own</span></div>
+        <div class="stat"><b data-count="0">0</b><span data-i18n="index.stat4">times the app asks “save?”: every text is backed up</span></div>
       </div>
-      <p class="note reveal">Tested against PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, ClickHouse, DuckDB, SQLite, CockroachDB, TimescaleDB and YugabyteDB, Trino, libSQL and Firebird; it also connects to BigQuery, Snowflake, Db2 and Cloudflare D1. <a href="databases.html">What differs between them, and what is not yet proven</a></p>
+      <p class="note reveal" data-i18n="index.numbersNote">Tested against PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, ClickHouse, DuckDB, SQLite, CockroachDB, TimescaleDB and YugabyteDB, Trino, libSQL and Firebird; it also connects to BigQuery, Snowflake, Db2 and Cloudflare D1. <a href="databases.html">What differs between them, and what is not yet proven</a></p>
     </div>
   </section>
 
   <section class="sec sec-line" id="tour">
     <div class="wrap">
-      <p class="eyebrow reveal"><b class="kw">FROM</b> question to answer, in six steps</p>
-      <h2 class="h2 split">From “where is that order?” to the row, and on to the fix.</h2>
+      <p class="eyebrow reveal"><b class="kw">FROM</b> <span data-i18n="index.tourEyebrow">question to answer, in six steps</span></p>
+      <h2 class="h2 split" data-i18n="index.tourHeading">From “where is that order?” to the row, and on to the fix.</h2>
 
       <div class="story">
         <div class="story-pin" aria-hidden="true">
@@ -132,16 +144,16 @@
               <div class="scene on" style="position:absolute;inset:0">
                 <pre class="code"><span><span class="k">SELECT</span> o.id, o.total, c.name</span><span><span class="k">FROM</span>   orders o</span><span class="cur"><span class="k">JOIN</span>   cu<i class="caret"></i></span></pre>
                 <div class="pop" style="left:118px;top:84px">
-                  <div class="on"><span>customers c <span class="k">ON</span> c.id = o.customer_id</span><small>join</small></div>
-                  <div><span>customers</span><small>table</small></div>
-                  <div><span>customer_notes</span><small>table</small></div>
-                  <div><span>current_stock</span><small>view</small></div>
+                  <div class="on"><span>customers c <span class="k">ON</span> c.id = o.customer_id</span><small data-i18n="scene.join">join</small></div>
+                  <div><span>customers</span><small data-i18n="scene.table">table</small></div>
+                  <div><span>customer_notes</span><small data-i18n="scene.table">table</small></div>
+                  <div><span>current_stock</span><small data-i18n="scene.view">view</small></div>
                 </div>
               </div>
               <!-- 2 table view, follow a key -->
               <div class="scene" style="position:absolute;inset:0">
                 <div class="bar-line crumbs"><span>orders</span><span>customer_id = 3</span><span>customers</span></div>
-                <div class="bar-line"><span class="pill">status = 'open'</span><span class="pill">total &gt; 100</span><span>2 conditions · values are bound</span></div>
+                <div class="bar-line"><span class="pill">status = 'open'</span><span class="pill">total &gt; 100</span><span data-i18n="scene.twoConditions">2 conditions · values are bound</span></div>
                 <table class="grid">
                   <thead><tr><th class="rn">#</th><th class="num">id<small>int4</small></th><th class="num">customer_id<small>int4</small></th><th>status<small>text</small></th><th class="num">total<small>numeric</small></th></tr></thead>
                   <tbody>
@@ -160,7 +172,7 @@
               </div>
               <!-- 3 edit -->
               <div class="scene" style="position:absolute;inset:0">
-                <div class="bar-line"><b>3 changes</b><span>1 changed · 1 new · 1 to delete</span><span class="pill">Preview SQL</span><span class="pill ok">Write ⌘S</span></div>
+                <div class="bar-line"><b data-i18n="scene.threeChanges">3 changes</b><span data-i18n="scene.editSummary">1 changed · 1 new · 1 to delete</span><span class="pill" data-i18n="scene.previewSql">Preview SQL</span><span class="pill ok" data-i18n="scene.writeCmdS">Write ⌘S</span></div>
                 <table class="grid">
                   <thead><tr><th class="rn">#</th><th class="num">id<small>int4</small></th><th>name<small>text</small></th><th class="num">price<small>numeric</small></th><th class="num">stock<small>int4</small></th></tr></thead>
                   <tbody>
@@ -175,14 +187,14 @@
               </div>
               <!-- 4 plan -->
               <div class="scene plan" style="position:absolute;inset:0">
-                <div class="hd"><span>operation</span><span>rows</span><span>ms</span><span>own time</span></div>
+                <div class="hd"><span data-i18n="scene.planOp">operation</span><span data-i18n="scene.planRows">rows</span><span>ms</span><span data-i18n="scene.planOwnTime">own time</span></div>
                 <div><span>Sort (revenue DESC)</span><span>8</span><span>0.1</span><i style="--w:2"></i></div>
                 <div><span>&nbsp;&nbsp;HashAggregate</span><span>8</span><span>1.4</span><i style="--w:6"></i></div>
                 <div><span>&nbsp;&nbsp;&nbsp;&nbsp;Hash Join</span><span>48,112</span><span>9.8</span><i style="--w:18"></i></div>
                 <div class="hot"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Seq Scan on orders</span><span>48,112</span><span>61.3</span><i style="--w:100"></i></div>
                 <div><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hash</span><span>8</span><span>0.0</span><i style="--w:1"></i></div>
                 <div><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Seq Scan on customers</span><span>8</span><span>0.0</span><i style="--w:1"></i></div>
-                <span class="hint">Most of the time is spent in “Seq Scan on orders”. Estimated 900 rows, got 48,112: the statistics may be out of date.</span>
+                <span class="hint" data-i18n="scene.planHintFull">Most of the time is spent in “Seq Scan on orders”. Estimated 900 rows, got 48,112: the statistics may be out of date.</span>
               </div>
               <!-- 5 ER diagram -->
               <div class="scene" style="position:absolute;inset:0;padding:14px">
@@ -200,12 +212,12 @@
               </div>
               <!-- 6 protection -->
               <div class="scene" style="position:absolute;inset:0">
-                <div class="bar-line"><span class="pill bad">PRODUCTION</span><b>shop-live</b><span>asks before anything that writes</span></div>
+                <div class="bar-line"><span class="pill bad" data-i18n="scene.production">PRODUCTION</span><b>shop-live</b><span data-i18n="scene.asksBeforeWrite">asks before anything that writes</span></div>
                 <pre class="code"><span><span class="k">DELETE FROM</span> orders</span><span><span class="k">WHERE</span>  status = <span class="s">'cancelled'</span>;</span></pre>
                 <div style="margin:14px;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--raised);font:400 13px/1.5 var(--sans)">
-                  <b style="display:block;margin-bottom:6px">Run this on shop-live?</b>
-                  <span style="color:var(--dim)">The statement writes. It runs in a transaction: you see how many rows it touched before you commit.</span>
-                  <div style="display:flex;gap:8px;margin-top:14px"><span class="pill">Cancel</span><span class="pill warn">Run</span></div>
+                  <b style="display:block;margin-bottom:6px" data-i18n="scene.runOnLive">Run this on shop-live?</b>
+                  <span style="color:var(--dim)" data-i18n="scene.writesInTx">The statement writes. It runs in a transaction: you see how many rows it touched before you commit.</span>
+                  <div style="display:flex;gap:8px;margin-top:14px"><span class="pill" data-i18n="scene.cancel">Cancel</span><span class="pill warn" data-i18n="scene.run">Run</span></div>
                 </div>
               </div>
             </div>
@@ -214,46 +226,46 @@
         </div>
 
         <div class="story-steps">
-          <article class="step" data-title="query.sql · completion">
-            <p class="eyebrow"><b class="kw">JOIN</b> completion</p>
-            <h3>It knows your schema. Even the join.</h3>
-            <p>Tables behind <code>FROM</code>, the columns of an alias behind <code>o.</code>, and behind <code>JOIN</code> the whole condition, taken from the foreign key.</p>
-            <p>An error is underlined at the place the database names, with its code, detail and hint beside it.</p>
+          <article class="step" data-title="query.sql · completion" data-i18n-data-title="index.step1DataTitle">
+            <p class="eyebrow"><b class="kw">JOIN</b> <span data-i18n="index.step1Eyebrow">completion</span></p>
+            <h3 data-i18n="index.step1Title">It knows your schema. Even the join.</h3>
+            <p data-i18n="index.step1P1">Tables behind <code>FROM</code>, the columns of an alias behind <code>o.</code>, and behind <code>JOIN</code> the whole condition, taken from the foreign key.</p>
+            <p data-i18n="index.step1P2">An error is underlined at the place the database names, with its code, detail and hint beside it.</p>
             <div class="keys"><kbd>Ctrl+Space</kbd> <kbd>Cmd/Ctrl+Enter</kbd></div>
           </article>
           <article class="step" data-title="orders › customers">
-            <p class="eyebrow"><b class="kw">WHERE</b> tables as tables</p>
-            <h3>Filter, sort, follow the key.</h3>
-            <p>Open a table and filter it with conditions; the values are always bound, never written into the SQL. Sorting happens on the server.</p>
-            <p><kbd>F4</kbd> on <code>customer_id = 3</code> shows that customer, <kbd>Alt+F7</kbd> lists every table that points to the row, with counts.</p>
+            <p class="eyebrow"><b class="kw">WHERE</b> <span data-i18n="index.step2Eyebrow">tables as tables</span></p>
+            <h3 data-i18n="index.step2Title">Filter, sort, follow the key.</h3>
+            <p data-i18n="index.step2P1">Open a table and filter it with conditions; the values are always bound, never written into the SQL. Sorting happens on the server.</p>
+            <p data-i18n="index.step2P2"><kbd>F4</kbd> on <code>customer_id = 3</code> shows that customer, <kbd>Alt+F7</kbd> lists every table that points to the row, with counts.</p>
             <div class="keys"><kbd>F4</kbd> <kbd>Shift+F4</kbd> <kbd>Alt+F7</kbd></div>
           </article>
-          <article class="step" data-title="products · 3 changes">
-            <p class="eyebrow"><b class="kw kw-warn">UPDATE</b> edit data</p>
-            <h3>Change cells. Nothing is sent while you type.</h3>
-            <p>Changes are collected and shown in colour: changed, new, to delete. Look at them as SQL, undo them, then write them together in one transaction: all rows or none.</p>
-            <p>A row somebody else changed in the meantime is reported, not overwritten.</p>
+          <article class="step" data-title="products · 3 changes" data-i18n-data-title="index.step3DataTitle">
+            <p class="eyebrow"><b class="kw kw-warn">UPDATE</b> <span data-i18n="index.step3Eyebrow">edit data</span></p>
+            <h3 data-i18n="index.step3Title">Change cells. Nothing is sent while you type.</h3>
+            <p data-i18n="index.step3P1">Changes are collected and shown in colour: changed, new, to delete. Look at them as SQL, undo them, then write them together in one transaction: all rows or none.</p>
+            <p data-i18n="index.step3P2">A row somebody else changed in the meantime is reported, not overwritten.</p>
             <div class="keys"><kbd>F2</kbd> <kbd>Cmd/Ctrl+S</kbd> <kbd>Cmd/Ctrl+D</kbd></div>
           </article>
-          <article class="step" data-title="query.sql · plan">
-            <p class="eyebrow"><b class="kw kw-fn">EXPLAIN</b> execution plan</p>
-            <h3>See where the time goes.</h3>
-            <p>The plan of every database as one tree table: rows estimated and actual, own and total time. The expensive operation and the wrong estimate stand out, with a hint in words.</p>
-            <p>“With execution” runs the statement inside a transaction that is rolled back.</p>
+          <article class="step" data-title="query.sql · plan" data-i18n-data-title="index.step4DataTitle">
+            <p class="eyebrow"><b class="kw kw-fn">EXPLAIN</b> <span data-i18n="index.step4Eyebrow">execution plan</span></p>
+            <h3 data-i18n="index.step4Title">See where the time goes.</h3>
+            <p data-i18n="index.step4P1">The plan of every database as one tree table: rows estimated and actual, own and total time. The expensive operation and the wrong estimate stand out, with a hint in words.</p>
+            <p data-i18n="index.step4P2">“With execution” runs the statement inside a transaction that is rolled back.</p>
             <div class="keys"><kbd>Cmd/Ctrl+K</kbd> <kbd>Cmd/Ctrl+X</kbd></div>
           </article>
-          <article class="step" data-title="shop · ER diagram">
-            <p class="eyebrow"><b class="kw kw-ident">REFERENCES</b> ER diagram</p>
-            <h3>The schema as a picture.</h3>
-            <p>A whole schema, or one table with its neighbours. It arranges itself, tables can be moved, and the same content is there as lists.</p>
-            <p>Export as SVG, Mermaid or DBML.</p>
+          <article class="step" data-title="shop · ER diagram" data-i18n-data-title="index.step5DataTitle">
+            <p class="eyebrow"><b class="kw kw-ident">REFERENCES</b> <span data-i18n="index.step5Eyebrow">ER diagram</span></p>
+            <h3 data-i18n="index.step5Title">The schema as a picture.</h3>
+            <p data-i18n="index.step5P1">A whole schema, or one table with its neighbours. It arranges itself, tables can be moved, and the same content is there as lists.</p>
+            <p data-i18n="index.step5P2">Export as SVG, Mermaid or DBML.</p>
           </article>
-          <article class="step" data-title="shop-live · production">
-            <p class="eyebrow"><b class="kw kw-error">DELETE</b> protection</p>
-            <h3>Production says so. And asks.</h3>
-            <p>A connection gets a level: free, ask before writing, or read only. Every statement is classified in the backend, the window only puts the question.</p>
-            <p>Transactions show their state as the server reports it; closing a tab with an open one asks first.</p>
-            <a class="more" href="features.html">Every feature in detail</a>
+          <article class="step" data-title="shop-live · production" data-i18n-data-title="index.step6DataTitle">
+            <p class="eyebrow"><b class="kw kw-error">DELETE</b> <span data-i18n="index.step6Eyebrow">protection</span></p>
+            <h3 data-i18n="index.step6Title">Production says so. And asks.</h3>
+            <p data-i18n="index.step6P1">A connection gets a level: free, ask before writing, or read only. Every statement is classified in the backend, the window only puts the question.</p>
+            <p data-i18n="index.step6P2">Transactions show their state as the server reports it; closing a tab with an open one asks first.</p>
+            <a class="more" href="features.html" data-i18n="index.step6More">Every feature in detail</a>
           </article>
         </div>
       </div>
@@ -262,35 +274,35 @@
 
   <section class="sec sec-line" id="more">
     <div class="wrap">
-      <p class="eyebrow reveal"><b class="kw">UNION ALL</b> the rest of the toolbox</p>
-      <h2 class="h2 split">The details you miss everywhere else.</h2>
+      <p class="eyebrow reveal"><b class="kw">UNION ALL</b> <span data-i18n="index.moreEyebrow">the rest of the toolbox</span></p>
+      <h2 class="h2 split" data-i18n="index.moreHeading">The details you miss everywhere else.</h2>
       <div class="bento">
         <article class="card w4 reveal">
           <span class="glyph">WHERE customer_id = :customer AND id IN (:ids)</span>
-          <h3>Parameters</h3>
-          <p><code>:name</code>, <code>${name}</code>, <code>?</code> or <code>$1</code>: the app asks for the values when the statement runs, remembers them per tab and hands them to the driver. A value never becomes part of the SQL text, the history or a log.</p>
+          <h3 data-i18n="index.bento1Title">Parameters</h3>
+          <p data-i18n="index.bento1Desc"><code>:name</code>, <code>${name}</code>, <code>?</code> or <code>$1</code>: the app asks for the values when the statement runs, remembers them per tab and hands them to the driver. A value never becomes part of the SQL text, the history or a log.</p>
         </article>
-        <article class="card reveal" style="--d:1"><span class="glyph">Σ count · sum · avg</span><h3>Figures of the selection</h3><p>Mark cells and the status line adds them up. Exactly: a <code>NUMERIC(38,10)</code> sum is right to the last digit.</p></article>
-        <article class="card reveal"><span class="glyph">⌘P ord_it</span><h3>Go to anything</h3><p>A few letters find a table, view, routine, column, tab or connection across all schemas. By word starts, with typos.</p></article>
-        <article class="card reveal" style="--d:1"><span class="glyph">⧉ csv · json · md · INSERT</span><h3>Copy as, export</h3><p>The selection as TSV, CSV, JSON, Markdown, HTML, <code>INSERT</code>, <code>IN (…)</code> or <code>WHERE</code>. A whole result into a file, also Excel and gzip, as a job you can stop.</p></article>
-        <article class="card reveal" style="--d:2"><span class="glyph">{ } &lt;/&gt; 0x</span><h3>Value panel</h3><p>The whole value of a cell beside the grid: long text, JSON and XML laid out, binary as hex or as a picture. 50 MB in one cell stay usable.</p></article>
-        <article class="card w3 reveal"><span class="glyph">≠ result 1 · result 2</span><h3>Compare two results</h3><p>By key columns or by position, with tolerances. Run a statement again and see what changed. Worked out in Rust, also for millions of rows.</p></article>
-        <article class="card w3 reveal" style="--d:1"><span class="glyph">.sql · sel⇥</span><h3>Saved queries and snippets</h3><p>Plain <code>.sql</code> files in a folder of your choice, with name and tags in a comment header: share them with Git. <code>sel</code> + <kbd>Tab</kbd> becomes a statement with placeholders.</p></article>
-        <article class="card reveal"><span class="glyph">↧ csv · ndjson · gz</span><h3>Import a file</h3><p>Preview, mapping by name, a proposed <code>CREATE TABLE</code>. Written with bound values, all or nothing or block by block.</p></article>
-        <article class="card reveal" style="--d:1"><span class="glyph">⟿ pg → mysql</span><h3>Copy between servers</h3><p>Tables from one connection to another, also across databases. Types are mapped and every loss is named before it runs.</p></article>
-        <article class="card reveal" style="--d:2"><span class="glyph">▁▃▆ svg</span><h3>Charts</h3><p>Lines, bars, scatter plots from a result. A million points are thinned in Rust without losing a peak.</p></article>
+        <article class="card reveal" style="--d:1"><span class="glyph">Σ count · sum · avg</span><h3 data-i18n="index.bento2Title">Figures of the selection</h3><p data-i18n="index.bento2Desc">Mark cells and the status line adds them up. Exactly: a <code>NUMERIC(38,10)</code> sum is right to the last digit.</p></article>
+        <article class="card reveal"><span class="glyph">⌘P ord_it</span><h3 data-i18n="index.bento3Title">Go to anything</h3><p data-i18n="index.bento3Desc">A few letters find a table, view, routine, column, tab or connection across all schemas. By word starts, with typos.</p></article>
+        <article class="card reveal" style="--d:1"><span class="glyph">⧉ csv · json · md · INSERT</span><h3 data-i18n="index.bento4Title">Copy as, export</h3><p data-i18n="index.bento4Desc">The selection as TSV, CSV, JSON, Markdown, HTML, <code>INSERT</code>, <code>IN (…)</code> or <code>WHERE</code>. A whole result into a file, also Excel and gzip, as a job you can stop.</p></article>
+        <article class="card reveal" style="--d:2"><span class="glyph">{ } &lt;/&gt; 0x</span><h3 data-i18n="index.bento5Title">Value panel</h3><p data-i18n="index.bento5Desc">The whole value of a cell beside the grid: long text, JSON and XML laid out, binary as hex or as a picture. 50 MB in one cell stay usable.</p></article>
+        <article class="card w3 reveal"><span class="glyph" data-i18n="index.bento6Glyph">≠ result 1 · result 2</span><h3 data-i18n="index.bento6Title">Compare two results</h3><p data-i18n="index.bento6Desc">By key columns or by position, with tolerances. Run a statement again and see what changed. Worked out in Rust, also for millions of rows.</p></article>
+        <article class="card w3 reveal" style="--d:1"><span class="glyph">.sql · sel⇥</span><h3 data-i18n="index.bento7Title">Saved queries and snippets</h3><p data-i18n="index.bento7Desc">Plain <code>.sql</code> files in a folder of your choice, with name and tags in a comment header: share them with Git. <code>sel</code> + <kbd>Tab</kbd> becomes a statement with placeholders.</p></article>
+        <article class="card reveal"><span class="glyph">↧ csv · ndjson · gz</span><h3 data-i18n="index.bento8Title">Import a file</h3><p data-i18n="index.bento8Desc">Preview, mapping by name, a proposed <code>CREATE TABLE</code>. Written with bound values, all or nothing or block by block.</p></article>
+        <article class="card reveal" style="--d:1"><span class="glyph">⟿ pg → mysql</span><h3 data-i18n="index.bento9Title">Copy between servers</h3><p data-i18n="index.bento9Desc">Tables from one connection to another, also across databases. Types are mapped and every loss is named before it runs.</p></article>
+        <article class="card reveal" style="--d:2"><span class="glyph">▁▃▆ svg</span><h3 data-i18n="index.bento10Title">Charts</h3><p data-i18n="index.bento10Desc">Lines, bars, scatter plots from a result. A million points are thinned in Rust without losing a peak.</p></article>
       </div>
     </div>
   </section>
 
   <section class="sec sec-line" id="databases">
     <div class="wrap">
-      <p class="eyebrow reveal"><b class="kw kw-ok">CONNECT</b> seven drivers, eleven databases</p>
-      <h2 class="h2 split">Your databases. Behind a tunnel, if they are.</h2>
-      <p class="lead reveal">Profiles in folders with colour tags, passwords only in the keychain of your system. A connection comes from a URL, or from what DBeaver, DataGrip, <code>.pgpass</code> or <code>.my.cnf</code> already know.</p>
+      <p class="eyebrow reveal"><b class="kw kw-ok">CONNECT</b> <span data-i18n="index.dbEyebrow">seven drivers, eleven databases</span></p>
+      <h2 class="h2 split" data-i18n="index.dbHeading">Your databases. Behind a tunnel, if they are.</h2>
+      <p class="lead reveal" data-i18n="index.dbLead">Profiles in folders with colour tags, passwords only in the keychain of your system. A connection comes from a URL, or from what DBeaver, DataGrip, <code>.pgpass</code> or <code>.my.cnf</code> already know.</p>
 
       <div class="flow reveal">
-        <svg viewBox="0 0 1200 380" role="img" aria-label="PostgreSQL, MySQL and MariaDB, SQL Server and Oracle, and ClickHouse reach Schema Commander directly or through an SSH tunnel; SQLite and DuckDB files are opened directly">
+        <svg viewBox="0 0 1200 380" role="img" aria-label="PostgreSQL, MySQL and MariaDB, SQL Server and Oracle, and ClickHouse reach Schema Commander directly or through an SSH tunnel; SQLite and DuckDB files are opened directly" data-i18n-aria-label="index.flowAria">
           <path class="wire" d="M240 38 C 420 38, 380 190, 520 190"/>
           <path class="wire" d="M240 110 C 400 110, 400 190, 520 190"/>
           <path class="wire" d="M240 182 C 400 182, 400 190, 520 190"/>
@@ -303,12 +315,12 @@
           <path class="pulse" style="--c:var(--num);--dl:-1.8s" d="M240 254 C 400 254, 400 190, 520 190"/>
           <path class="pulse" style="--c:var(--ok);--dl:-2.1s" d="M240 326 C 620 326, 720 260, 920 230"/>
           <path class="pulse" style="--c:var(--accent);--dl:-1s" d="M700 190 L 920 190"/>
-          <g class="node"><rect x="0" y="10" width="240" height="56" rx="10"/><text x="18" y="34">PostgreSQL</text><text class="sub" x="18" y="53">and three relatives</text></g>
-          <g class="node"><rect x="0" y="82" width="240" height="56" rx="10"/><text x="18" y="106">MySQL · MariaDB</text><text class="sub" x="18" y="125">one driver, both flavours</text></g>
-          <g class="node"><rect x="0" y="154" width="240" height="56" rx="10"/><text x="18" y="178">SQL Server · Oracle</text><text class="sub" x="18" y="197">GO batches · PL/SQL blocks</text></g>
-          <g class="node"><rect x="0" y="226" width="240" height="56" rx="10"/><text x="18" y="250">ClickHouse</text><text class="sub" x="18" y="269">over HTTP · to read</text></g>
-          <g class="node"><rect x="0" y="298" width="240" height="56" rx="10"/><text x="18" y="322">SQLite · DuckDB</text><text class="sub" x="18" y="341">files · Parquet, CSV, JSON</text></g>
-          <g class="node"><rect x="520" y="154" width="180" height="72" rx="10"/><text x="540" y="186">TLS · SSH tunnel</text><text class="sub" x="540" y="206">host key checked</text></g>
+          <g class="node"><rect x="0" y="10" width="240" height="56" rx="10"/><text x="18" y="34">PostgreSQL</text><text class="sub" x="18" y="53" data-i18n="index.flowPgSub">and three relatives</text></g>
+          <g class="node"><rect x="0" y="82" width="240" height="56" rx="10"/><text x="18" y="106">MySQL · MariaDB</text><text class="sub" x="18" y="125" data-i18n="index.flowMysqlSub">one driver, both flavours</text></g>
+          <g class="node"><rect x="0" y="154" width="240" height="56" rx="10"/><text x="18" y="178">SQL Server · Oracle</text><text class="sub" x="18" y="197" data-i18n="index.flowMssqlSub">GO batches · PL/SQL blocks</text></g>
+          <g class="node"><rect x="0" y="226" width="240" height="56" rx="10"/><text x="18" y="250">ClickHouse</text><text class="sub" x="18" y="269" data-i18n="index.flowChSub">over HTTP · to read</text></g>
+          <g class="node"><rect x="0" y="298" width="240" height="56" rx="10"/><text x="18" y="322">SQLite · DuckDB</text><text class="sub" x="18" y="341" data-i18n="index.flowSqliteSub">files · Parquet, CSV, JSON</text></g>
+          <g class="node"><rect x="520" y="154" width="180" height="72" rx="10"/><text x="540" y="186" data-i18n="index.flowTunnel">TLS · SSH tunnel</text><text class="sub" x="540" y="206" data-i18n="index.flowTunnelSub">host key checked</text></g>
           <g class="node app">
             <rect x="920" y="80" width="280" height="220" rx="12"/>
             <rect x="920" y="80" width="280" height="30" rx="12" style="fill:var(--panel);stroke:none"/>
@@ -324,45 +336,45 @@
           </g>
         </svg>
         <ul class="flow-list">
-          <li style="--c:var(--fn)"><b>PostgreSQL</b><span>and what speaks its protocol: CockroachDB, TimescaleDB, YugabyteDB</span></li>
-          <li style="--c:var(--warn)"><b>MySQL · MariaDB</b><span>one driver, both flavours</span></li>
-          <li style="--c:var(--error)"><b>SQL Server · Oracle</b><span>GO batches, PL/SQL blocks; Oracle without an Instant Client</span></li>
-          <li style="--c:var(--num)"><b>ClickHouse · Trino · BigQuery · Snowflake</b><span>over HTTP, to read and analyse</span></li>
-          <li style="--c:var(--ident)"><b>Firebird · Db2 · libSQL · D1</b><span>drivers in pure Rust, no client to install</span></li>
-          <li style="--c:var(--ok)"><b>SQLite · DuckDB</b><span>files on your disk; DuckDB also reads Parquet, CSV and JSON</span></li>
-          <li style="--c:var(--accent)"><b>TLS · SSH tunnel</b><span>your own CA, client certificate, host key checked</span></li>
+          <li style="--c:var(--fn)"><b>PostgreSQL</b><span data-i18n="index.flowListPg">and what speaks its protocol: CockroachDB, TimescaleDB, YugabyteDB</span></li>
+          <li style="--c:var(--warn)"><b>MySQL · MariaDB</b><span data-i18n="index.flowMysqlSub">one driver, both flavours</span></li>
+          <li style="--c:var(--error)"><b>SQL Server · Oracle</b><span data-i18n="index.flowListMssql">GO batches, PL/SQL blocks; Oracle without an Instant Client</span></li>
+          <li style="--c:var(--num)"><b>ClickHouse · Trino · BigQuery · Snowflake</b><span data-i18n="index.flowListCh">over HTTP, to read and analyse</span></li>
+          <li style="--c:var(--ident)"><b>Firebird · Db2 · libSQL · D1</b><span data-i18n="index.flowListFb">drivers in pure Rust, no client to install</span></li>
+          <li style="--c:var(--ok)"><b>SQLite · DuckDB</b><span data-i18n="index.flowListSqlite">files on your disk; DuckDB also reads Parquet, CSV and JSON</span></li>
+          <li style="--c:var(--accent)"><b data-i18n="index.flowTunnel">TLS · SSH tunnel</b><span data-i18n="index.flowListTunnel">your own CA, client certificate, host key checked</span></li>
         </ul>
       </div>
-      <a class="more reveal" href="databases.html">Connecting, tunnels, and what differs per database</a>
+      <a class="more reveal" href="databases.html" data-i18n="index.dbMore">Connecting, tunnels, and what differs per database</a>
     </div>
   </section>
 
   <section class="sec sec-line" id="ai">
     <div class="wrap duo">
       <div>
-        <p class="eyebrow reveal"><b class="kw kw-ident">GRANT</b> read, to an assistant</p>
-        <h2 class="h2 split">Let your AI ask. You decide what runs.</h2>
-        <p class="lead reveal">Over the Model Context Protocol, an assistant on the same computer reads the structure, runs reading queries within limits and proposes statements. Anything that writes waits for your click on a statement you can read.</p>
-        <p class="note reveal">Off by default. No port while it is off. Each connection gets its own level.</p>
-        <a class="more reveal" href="ai.html">Eight tools, four levels, the safety model</a>
+        <p class="eyebrow reveal"><b class="kw kw-ident">GRANT</b> <span data-i18n="index.aiEyebrow">read, to an assistant</span></p>
+        <h2 class="h2 split" data-i18n="index.aiHeading">Let your AI ask. You decide what runs.</h2>
+        <p class="lead reveal" data-i18n="index.aiLead">Over the Model Context Protocol, an assistant on the same computer reads the structure, runs reading queries within limits and proposes statements. Anything that writes waits for your click on a statement you can read.</p>
+        <p class="note reveal" data-i18n="index.aiNote">Off by default. No port while it is off. Each connection gets its own level.</p>
+        <a class="more reveal" href="ai.html" data-i18n="index.aiMore">Eight tools, four levels, the safety model</a>
       </div>
-      <div class="chat" aria-label="Example conversation">
-        <p class="msg you">Which customers have not ordered since March?</p>
-        <p class="tool"><b>get_schema</b> shop · public: 4 tables</p>
+      <div class="chat" aria-label="Example conversation" data-i18n-aria-label="common.chatAria">
+        <p class="msg you" data-i18n="index.chatMsg1">Which customers have not ordered since March?</p>
+        <p class="tool"><b>get_schema</b> <span data-i18n="index.chatTool1">shop · public: 4 tables</span></p>
         <p class="tool"><b>describe_table</b> orders: customer_id → customers.id</p>
-        <p class="tool"><b>run_query</b> read only · 3 rows</p>
-        <p class="tool view"><b>write_to_tab</b> the statement, in a new tab</p>
-        <p class="msg ai">Three of them: Dana Kowalski, Emre Yilmaz and Hana Novak. Their last orders are from February. The statement is in a new tab if you want to change it.</p>
+        <p class="tool"><b>run_query</b> <span data-i18n="index.chatTool3">read only · 3 rows</span></p>
+        <p class="tool view"><b>write_to_tab</b> <span data-i18n="index.chatTool4">the statement, in a new tab</span></p>
+        <p class="msg ai" data-i18n="index.chatMsg2">Three of them: Dana Kowalski, Emre Yilmaz and Hana Novak. Their last orders are from February. The statement is in a new tab if you want to change it.</p>
       </div>
     </div>
   </section>
 
   <section class="sec sec-line center" id="schemes">
     <div class="wrap">
-      <p class="eyebrow reveal"><b class="kw kw-str">SET</b> theme = …</p>
-      <h2 class="h2 split">Seventeen colour schemes. All pass WCAG AA.</h2>
-      <p class="lead reveal">From One Dark to Solarized Light to a C64. Editor and grid follow every one, “follow system” takes a light and a dark one of your choice, and a live editor makes your own.</p>
-      <div class="schemes reveal" role="group" aria-label="Colour scheme">
+      <p class="eyebrow reveal"><b class="kw kw-str">SET</b> <span data-i18n="index.schemesEyebrow">theme = …</span></p>
+      <h2 class="h2 split" data-i18n="index.schemesHeading">Seventeen colour schemes. All pass WCAG AA.</h2>
+      <p class="lead reveal" data-i18n="index.schemesLead">From One Dark to Solarized Light to a C64. Editor and grid follow every one, “follow system” takes a light and a dark one of your choice, and a live editor makes your own.</p>
+      <div class="schemes reveal" role="group" aria-label="Colour scheme" data-i18n-aria-label="index.schemesAria">
         <!-- schemes:start -->
         <button class="swatch" type="button" aria-pressed="true" data-theme="{&quot;--bg-app&quot;:&quot;#14171c&quot;,&quot;--panel&quot;:&quot;#1b1f26&quot;,&quot;--raised&quot;:&quot;#252a33&quot;,&quot;--hover&quot;:&quot;#2b313c&quot;,&quot;--border&quot;:&quot;#2e343f&quot;,&quot;--text&quot;:&quot;#d7dce3&quot;,&quot;--dim&quot;:&quot;#98a2b0&quot;,&quot;--faint&quot;:&quot;#98a2b0&quot;,&quot;--accent&quot;:&quot;#5aa2f7&quot;,&quot;--kw&quot;:&quot;#6cc4d8&quot;,&quot;--str&quot;:&quot;#9ccc8a&quot;,&quot;--num&quot;:&quot;#b9a3f0&quot;,&quot;--ident&quot;:&quot;#d9a6d2&quot;,&quot;--fn&quot;:&quot;#7fb4f5&quot;,&quot;--comment&quot;:&quot;#8b95a3&quot;,&quot;--null&quot;:&quot;#7f8a99&quot;,&quot;--sel&quot;:&quot;#24395a&quot;,&quot;--changed-bg&quot;:&quot;#4a3d0a&quot;,&quot;--changed-fg&quot;:&quot;#ffe9a8&quot;}" style="--a:#14171c;--b:#5aa2f7"><i></i>Dark</button>
         <button class="swatch" type="button" aria-pressed="false" data-theme="{&quot;--bg-app&quot;:&quot;#fbfbfc&quot;,&quot;--panel&quot;:&quot;#f1f2f4&quot;,&quot;--raised&quot;:&quot;#ffffff&quot;,&quot;--hover&quot;:&quot;#e4e6ea&quot;,&quot;--border&quot;:&quot;#d3d7dd&quot;,&quot;--text&quot;:&quot;#1f2933&quot;,&quot;--dim&quot;:&quot;#5a6573&quot;,&quot;--faint&quot;:&quot;#5a6573&quot;,&quot;--accent&quot;:&quot;#1a66d6&quot;,&quot;--kw&quot;:&quot;#0b6e8c&quot;,&quot;--str&quot;:&quot;#2c6e1d&quot;,&quot;--num&quot;:&quot;#6236b5&quot;,&quot;--ident&quot;:&quot;#8d2f83&quot;,&quot;--fn&quot;:&quot;#1a5fc4&quot;,&quot;--comment&quot;:&quot;#5f6b7a&quot;,&quot;--null&quot;:&quot;#5f6b7a&quot;,&quot;--sel&quot;:&quot;#d4e4fb&quot;,&quot;--changed-bg&quot;:&quot;#fff1b8&quot;,&quot;--changed-fg&quot;:&quot;#3d2f00&quot;}" style="--a:#fbfbfc;--b:#1a66d6"><i></i>Light</button>
@@ -384,9 +396,9 @@
         <!-- schemes:end -->
       </div>
       <figure class="win scheme-stage scene reveal">
-        <div class="win-bar"><i></i><i></i><i></i><span>Dark</span></div>
+        <div class="win-bar"><i></i><i></i><i></i><span data-i18n="common.schemeDark">Dark</span></div>
         <div class="two">
-          <pre class="code"><span><span class="c">-- revenue per country, this year</span></span><span><span class="k">SELECT</span> c.country, <span class="f">sum</span>(o.total) <span class="k">AS</span> revenue</span><span><span class="k">FROM</span>   orders o</span><span><span class="k">JOIN</span>   customers c <span class="k">ON</span> c.id = o.customer_id</span><span class="cur"><span class="k">WHERE</span>  o.placed_at &gt;= <span class="s">'2026-01-01'</span></span><span>  <span class="k">AND</span>  o.status <span class="k">IN</span> (<span class="s">'paid'</span>, <span class="s">'shipped'</span>)</span><span><span class="k">GROUP  BY</span> c.country</span><span><span class="k">HAVING</span> <span class="f">sum</span>(o.total) &gt; <span class="n">1000</span>;</span></pre>
+          <pre class="code"><span><span class="c" data-i18n="index.schemeComment">-- revenue per country, this year</span></span><span><span class="k">SELECT</span> c.country, <span class="f">sum</span>(o.total) <span class="k">AS</span> revenue</span><span><span class="k">FROM</span>   orders o</span><span><span class="k">JOIN</span>   customers c <span class="k">ON</span> c.id = o.customer_id</span><span class="cur"><span class="k">WHERE</span>  o.placed_at &gt;= <span class="s">'2026-01-01'</span></span><span>  <span class="k">AND</span>  o.status <span class="k">IN</span> (<span class="s">'paid'</span>, <span class="s">'shipped'</span>)</span><span><span class="k">GROUP  BY</span> c.country</span><span><span class="k">HAVING</span> <span class="f">sum</span>(o.total) &gt; <span class="n">1000</span>;</span></pre>
           <div>
             <table class="grid">
               <thead><tr><th class="rn">#</th><th>country<small>bpchar</small></th><th class="num">revenue<small>numeric</small></th><th>note<small>text</small></th></tr></thead>
@@ -399,30 +411,30 @@
                 <tr><td class="rn">6</td><td>CZ</td><td class="num">1,312.40</td><td>new</td></tr>
               </tbody>
             </table>
-            <div class="bar-line" style="border-bottom:0"><b>6 rows</b><span>Count 2 · Sum 22,347.25 · Avg 11,173.63</span></div>
+            <div class="bar-line" style="border-bottom:0"><b data-i18n="index.schemeRows">6 rows</b><span data-i18n="index.schemeStats">Count 2 · Sum 22,347.25 · Avg 11,173.63</span></div>
           </div>
         </div>
       </figure>
-      <p class="note reveal">The colours above are the real values of each scheme, not screenshots.</p>
+      <p class="note reveal" data-i18n="index.schemesNote">The colours above are the real values of each scheme, not screenshots.</p>
     </div>
   </section>
 
   <section class="sec sec-line" id="platforms">
     <div class="wrap">
-      <p class="eyebrow reveal"><b class="kw">CREATE</b> one app, three systems</p>
-      <h2 class="h2 split">macOS, Windows and Linux.</h2>
-      <p class="lead reveal">Built with Tauri, Rust and Angular. The editor is editlicious, the grids are the GuiExpert Table. English and German, switchable while the app runs.</p>
+      <p class="eyebrow reveal"><b class="kw">CREATE</b> <span data-i18n="index.platformsEyebrow">one app, three systems</span></p>
+      <h2 class="h2 split" data-i18n="index.platformsHeading">macOS, Windows and Linux.</h2>
+      <p class="lead reveal" data-i18n="index.platformsLead">Built with Tauri, Rust and Angular. The editor is editlicious, the grids are the GuiExpert Table. Six languages (English, German, French, Spanish, Polish and Russian), following the system or switched while the app runs.</p>
       <div class="os">
-        <article class="card reveal"><h3>macOS</h3><p>Apple Silicon and Intel in one universal app, with a native menu bar.</p><b>.dmg</b></article>
-        <article class="card reveal" style="--d:1"><h3>Windows</h3><p>The menu bar is drawn by the window, with the same actions and shortcuts.</p><b>installer · .msi</b></article>
-        <article class="card reveal" style="--d:2"><h3>Linux</h3><p>For desktops with WebKitGTK.</p><b>.deb · .rpm · AppImage</b></article>
+        <article class="card reveal"><h3>macOS</h3><p data-i18n="index.osMac">Apple Silicon and Intel in one universal app, with a native menu bar.</p><b>.dmg</b></article>
+        <article class="card reveal" style="--d:1"><h3>Windows</h3><p data-i18n="index.osWin">The menu bar is drawn by the window, with the same actions and shortcuts.</p><b data-i18n="index.osWinPkg">installer · .msi</b></article>
+        <article class="card reveal" style="--d:2"><h3>Linux</h3><p data-i18n="index.osLinux">For desktops with WebKitGTK.</p><b>.deb · .rpm · AppImage</b></article>
       </div>
 
       <div class="pages">
-        <a class="card reveal" href="features.html"><span class="glyph">01</span><h3>Features</h3><p>Everything the client does, chapter by chapter.</p></a>
-        <a class="card reveal" style="--d:1" href="databases.html"><span class="glyph">02</span><h3>Databases</h3><p>Connecting, tunnels, protection, differences.</p></a>
-        <a class="card reveal" style="--d:2" href="ai.html"><span class="glyph">03</span><h3>AI control</h3><p>MCP: what an assistant can do, and what it cannot.</p></a>
-        <a class="card reveal" style="--d:3" href="keyboard.html"><span class="glyph">04</span><h3>Keyboard</h3><p>All shortcuts per system, and questions.</p></a>
+        <a class="card reveal" href="features.html"><span class="glyph">01</span><h3 data-i18n="common.navFeatures">Features</h3><p data-i18n="index.page1Desc">Everything the client does, chapter by chapter.</p></a>
+        <a class="card reveal" style="--d:1" href="databases.html"><span class="glyph">02</span><h3 data-i18n="common.navDatabases">Databases</h3><p data-i18n="index.page2Desc">Connecting, tunnels, protection, differences.</p></a>
+        <a class="card reveal" style="--d:2" href="ai.html"><span class="glyph">03</span><h3 data-i18n="common.navAi">AI control</h3><p data-i18n="index.page3Desc">MCP: what an assistant can do, and what it cannot.</p></a>
+        <a class="card reveal" style="--d:3" href="keyboard.html"><span class="glyph">04</span><h3 data-i18n="common.navKeyboard">Keyboard</h3><p data-i18n="index.page4Desc">All shortcuts per system, and questions.</p></a>
       </div>
     </div>
   </section>
@@ -430,12 +442,12 @@
   <section class="cta sec-line" id="get">
     <div class="wrap">
       <p class="prompt reveal">SELECT * FROM your_database;</p>
-      <h2 class="h2 split">Run it.</h2>
+      <h2 class="h2 split" data-i18n="common.ctaHeading">Run it.</h2>
       <div class="actions reveal">
-        <a class="btn btn-primary" href="https://github.com/krocon/schema-commander/releases">Download from GitHub</a>
-        <a class="btn btn-ghost" href="https://github.com/krocon/schema-commander">Read the source</a>
+        <a class="btn btn-primary" href="https://github.com/krocon/schema-commander/releases" data-i18n="common.ctaDownloadGh">Download from GitHub</a>
+        <a class="btn btn-ghost" href="https://github.com/krocon/schema-commander" data-i18n="index.ctaReadSource">Read the source</a>
       </div>
-      <p class="note reveal">Free and open source under the MIT license. The packages are not signed yet.</p>
+      <p class="note reveal" data-i18n="common.ctaNote">Free and open source under the MIT license. The packages are not signed yet.</p>
     </div>
   </section>
 </main>
@@ -443,12 +455,12 @@
 <footer>
   <div class="wrap">
     <ul>
-      <li><a href="https://github.com/krocon/schema-commander">Source on GitHub</a></li>
-      <li><a href="https://github.com/krocon/schema-commander/issues">Report a problem</a></li>
-      <li><a href="https://github.com/krocon/schema-commander/blob/main/LICENSE">MIT license</a></li>
-      <li><a href="https://krocon.de">Imprint and privacy (krocon.de)</a></li>
+      <li><a href="https://github.com/krocon/schema-commander" data-i18n="common.footerGithub">Source on GitHub</a></li>
+      <li><a href="https://github.com/krocon/schema-commander/issues" data-i18n="common.footerIssues">Report a problem</a></li>
+      <li><a href="https://github.com/krocon/schema-commander/blob/main/LICENSE" data-i18n="common.footerLicense">MIT license</a></li>
+      <li><a href="https://krocon.de" data-i18n="common.footerImprint">Imprint and privacy (krocon.de)</a></li>
     </ul>
-    <p>© Marc Kronberg. This page sets no cookies and loads nothing from other servers.</p>
+    <p data-i18n="common.footerPrivacy">© Marc Kronberg. This page sets no cookies and loads nothing from other servers.</p>
   </div>
 </footer>
 </body>

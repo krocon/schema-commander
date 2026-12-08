@@ -1,6 +1,10 @@
 import { translatable } from '../i18n/i18n';
 import type { ErrorCode } from './app-error';
 import { ERROR_DE } from './error-texts.de';
+import { ERROR_ES } from './error-texts.es';
+import { ERROR_FR } from './error-texts.fr';
+import { ERROR_PL } from './error-texts.pl';
+import { ERROR_RU } from './error-texts.ru';
 
 /** What the user reads for an error code of the app (not the message of a database server). */
 export const ERROR_EN = {
@@ -38,4 +42,10 @@ export const ERROR_EN = {
   unknown: 'Unexpected error.',
 } satisfies Record<ErrorCode, string>;
 
-export const ERROR_TEXTS = translatable('errors', ERROR_EN, { de: ERROR_DE });
+export const ERROR_TEXTS = translatable('errors', ERROR_EN, {
+  de: ERROR_DE,
+  fr: ERROR_FR,
+  es: ERROR_ES,
+  pl: ERROR_PL,
+  ru: ERROR_RU,
+});

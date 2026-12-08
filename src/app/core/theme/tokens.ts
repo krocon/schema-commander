@@ -8,6 +8,10 @@
  */
 import { phrasebook } from '../i18n/i18n';
 import { THEME_LABELS_DE } from './theme-labels.de';
+import { THEME_LABELS_ES } from './theme-labels.es';
+import { THEME_LABELS_FR } from './theme-labels.fr';
+import { THEME_LABELS_PL } from './theme-labels.pl';
+import { THEME_LABELS_RU } from './theme-labels.ru';
 
 export type TokenKind = 'color' | 'font';
 
@@ -23,7 +27,13 @@ export interface TokenDef {
 }
 
 /** Token and group names by their English text (reactive). */
-export const themeLabel = phrasebook('themeLabels', { de: THEME_LABELS_DE });
+export const themeLabel = phrasebook('themeLabels', {
+  de: THEME_LABELS_DE,
+  fr: THEME_LABELS_FR,
+  es: THEME_LABELS_ES,
+  pl: THEME_LABELS_PL,
+  ru: THEME_LABELS_RU,
+});
 
 const EIGHT = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 

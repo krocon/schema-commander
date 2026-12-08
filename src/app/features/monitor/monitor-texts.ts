@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { MONITOR_DE } from './monitor-texts.de';
+import { MONITOR_ES } from './monitor-texts.es';
+import { MONITOR_FR } from './monitor-texts.fr';
+import { MONITOR_PL } from './monitor-texts.pl';
+import { MONITOR_RU } from './monitor-texts.ru';
 
 /** Texts of the server monitor (prompt 046). English is the source. */
 export const MONITOR_EN = {
@@ -71,4 +75,10 @@ export const MONITOR_EN = {
 };
 
 export type MonitorTexts = typeof MONITOR_EN;
-export const MONITOR_TEXTS = translatable('monitor', MONITOR_EN, { de: MONITOR_DE });
+export const MONITOR_TEXTS = translatable('monitor', MONITOR_EN, {
+  de: MONITOR_DE,
+  fr: MONITOR_FR,
+  es: MONITOR_ES,
+  pl: MONITOR_PL,
+  ru: MONITOR_RU,
+});

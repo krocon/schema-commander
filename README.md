@@ -4,6 +4,8 @@
 
 <p align="center"><b>A fast, keyboard-driven SQL client for macOS, Windows and Linux.</b></p>
 
+> **[English](README.md)** · [Deutsch](README-de.md) · [Français](README-fr.md) · [Español](README-es.md) · [Polski](README-pl.md) · [Русский](README-ru.md)
+
 ---
 
 Built with [Tauri 2](https://tauri.app), Angular 22 (zoneless, signals) and Rust. The SQL editor is
@@ -57,7 +59,7 @@ Built with [Tauri 2](https://tauri.app), Angular 22 (zoneless, signals) and Rust
 - Cancel (<kbd>Ctrl/⌘</kbd>+<kbd>.</kbd>) ends a statement on the server and keeps the session; optional time limit
 - Result grid with virtual scrolling, sortable and resizable columns
 - 17 colour schemes (dark, light, One Dark, Solarized Light, Matrix, Amber …), fixed or following the system –
-  and your own: a live editor for every colour with contrast hints, import and export
+  and your own: a live editor for every colour with contrast hints, import and export ([docs/themes.md](docs/themes.md))
 - Editor and grid follow every scheme
 - Every function is an action: command palette (<kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>), a keymap per
   OS and an editor for your own shortcuts (<kbd>Ctrl/⌘</kbd>+<kbd>K</kbd> <kbd>Ctrl/⌘</kbd>+<kbd>S</kbd>)
@@ -158,15 +160,15 @@ Built with [Tauri 2](https://tauri.app), Angular 22 (zoneless, signals) and Rust
   privileges, statistics – and the DDL to read, copy or open in a tab
 - A menu bar (native on macOS, drawn by the window on Windows and Linux) and context menus on tabs, results
   and connections – all made of the same actions, with their current shortcuts
-- English and German, switchable while the app runs; a settings dialog with search, reset per value, export
-  and import (<kbd>Ctrl/⌘</kbd>+<kbd>,</kbd>)
+- English, German, French, Spanish, Polish and Russian, with automatic system language detection and switchable
+  while the app runs; a settings dialog with search, reset per value, export and import (<kbd>Ctrl/⌘</kbd>+<kbd>,</kbd>)
 - Layout, tab groups, caret positions, colour scheme and window position survive a restart
 
 ## Releases
 
 Packages for macOS, Windows and Linux are on the
 [releases page](https://github.com/krocon/schema-commander/releases). They are built by a GitHub workflow from a
-tag (`docs/release.md`); until certificates are set up they are unsigned. Every package carries
+tag ([docs/release.md](docs/release.md)); until certificates are set up they are unsigned. Every package carries
 `THIRD-PARTY-NOTICES.txt` with the licences of everything inside; *Help → About Schema Commander* shows it,
 together with version and build.
 
@@ -192,6 +194,15 @@ Requirements: Node ≥ 22.22.3, pnpm 10, Rust stable ≥ 1.98.1 and the
 
 Rules and layout for contributors (and AI assistants): [`CLAUDE.md`](CLAUDE.md),
 [`docs/best-practices.md`](docs/best-practices.md), [`docs/architecture.md`](docs/architecture.md).
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Colours & Colour Schemes](docs/themes.md)
+- [AI Control via MCP](docs/mcp.md)
+- [Release & Distribution](docs/release.md)
+- [Developer Guidelines (`CLAUDE.md`)](CLAUDE.md)
+- [Best Practices](docs/best-practices.md)
 
 ## License
 

@@ -1,0 +1,37 @@
+import type { Translation } from '../../core/i18n/i18n';
+import type { HISTORY_EN } from './history-texts';
+
+export const HISTORY_ES: Translation<typeof HISTORY_EN> = {
+  title: 'Historial',
+  entries: (n) => (n === 1 ? '1 entrada' : `${n} entradas`),
+  searchPlaceholder: 'Buscar…',
+  searchLabel: 'Buscar en el historial',
+  connection: 'Conexión',
+  allConnections: 'Todas las conexiones',
+  failedOnly: 'solo errores',
+  ownOnly: 'solo las mías',
+  listLabel: 'Sentencias ejecutadas',
+  loading: 'Cargando…',
+  nothingFound: 'No se encontró nada.',
+  loadMore: 'Cargar más',
+  previewLabel: 'Sentencia del historial',
+  deleteEntry: 'Eliminar entrada',
+  clear: 'Borrar historial…',
+  copy: 'Copiar',
+  inNewTab: 'En una nueva pestaña',
+  runAgain: 'Ejecutar de nuevo',
+  saveAsQuery: 'Guardar como consulta…',
+  insert: 'Insertar',
+  clearTitle: 'Borrar historial',
+  clearConnection: (name) =>
+    `Todas las entradas de la conexión «${name}» se eliminarán de forma permanente.`,
+  clearAll: 'Todo el historial se eliminará de forma permanente.',
+  panelSearch: 'Buscar en el historial',
+  reading: 'Leyendo el historial…',
+  noEntries: 'No hay entradas.',
+  recent: 'Ejecutadas recientemente',
+  whole: 'Todo el historial…',
+  failed: 'Error',
+  cancelled: 'cancelada',
+  rows: (n) => (n === 1 ? '1 fila' : `${n} filas`),
+};

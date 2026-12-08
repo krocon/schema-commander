@@ -1,0 +1,50 @@
+import type { Translation } from '../../core/i18n/i18n';
+import type { EXPORT_EN } from './export-texts';
+
+export const EXPORT_FR: Translation<typeof EXPORT_EN> = {
+  title: 'Exporter',
+  format: 'Format',
+  delimiter: 'Séparateur',
+  comma: 'Virgule',
+  semicolon: 'Point-virgule',
+  tab: 'Tabulation',
+  pipe: 'Barre verticale',
+  nullAs: 'NULL comme',
+  empty: 'vide',
+  rowsPerInsert: 'Lignes par INSERT',
+  table: 'Table',
+  header: 'Ligne d’en-tête',
+  crlf: 'Fin de ligne CR LF',
+  bom: 'UTF-8 avec BOM (pour Excel)',
+  gzip: 'gzip',
+  rerun: 'Réexécuter l’instruction (toutes les lignes, directement depuis le serveur)',
+  columns: 'Colonnes',
+  all: 'toutes',
+  none: 'aucune',
+  preview: 'Aperçu des premières lignes',
+  saveAs: 'Enregistrer sous…',
+  whatQuery: (name) => `${name} : toutes les lignes, directement depuis le serveur`,
+  whatSelected: (name) => `${name} : les lignes sélectionnées du résultat`,
+  whatRows: (name, rows) =>
+    `${name} : ${rows === 0 || rows === 1 ? `${rows} ligne` : `${rows} lignes`} du résultat`,
+  defaultTable: 'nom_table',
+  saveDialogFailed: 'Impossible d’ouvrir la boîte de dialogue d’enregistrement.',
+  formats: {
+    csv: 'CSV',
+    tsv: 'TSV (tabulation)',
+    xlsx: 'Excel (.xlsx)',
+    json: 'JSON',
+    ndjson: 'NDJSON (un objet par ligne)',
+    insert: 'Script INSERT',
+    markdown: 'Tableau Markdown',
+    html: 'Tableau HTML',
+  },
+  progress: (name, rows) => `Export vers ${name} : ${rows} lignes…`,
+  done: (name, n, rows, size) =>
+    `${n === 0 || n === 1 ? `${rows} ligne exportée` : `${rows} lignes exportées`} vers ${name} (${size})`,
+  truncated: ' – Excel n’accepte pas davantage de lignes, le reste manque',
+  cutCells: (n, cells) =>
+    ` – ${cells} ${n === 0 || n === 1 ? 'cellule raccourcie' : 'cellules raccourcies'}`,
+  cancelled: (name) => `Export vers ${name} annulé ; aucun fichier n’a été écrit.`,
+  failed: (name, why) => `L’export vers ${name} a échoué : ${why}`,
+};

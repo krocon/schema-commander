@@ -1,5 +1,9 @@
 import { translatable } from '../../core/i18n/i18n';
 import { EDIT_DE } from './edit-texts.de';
+import { EDIT_ES } from './edit-texts.es';
+import { EDIT_FR } from './edit-texts.fr';
+import { EDIT_PL } from './edit-texts.pl';
+import { EDIT_RU } from './edit-texts.ru';
 
 /** Texts of editing cells (prompt 031). English is the source. */
 export const EDIT_EN = {
@@ -132,4 +136,10 @@ export const EDIT_EN = {
   marked: { null: 'NULL', default: 'DEFAULT' },
 };
 
-export const EDIT_TEXTS = translatable('edit', EDIT_EN, { de: EDIT_DE });
+export const EDIT_TEXTS = translatable('edit', EDIT_EN, {
+  de: EDIT_DE,
+  fr: EDIT_FR,
+  es: EDIT_ES,
+  pl: EDIT_PL,
+  ru: EDIT_RU,
+});
