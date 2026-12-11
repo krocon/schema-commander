@@ -589,3 +589,13 @@ Ausführlich in **`docs/best-practices.md`** – vor jeder Änderung lesen. Die 
 
 - Eigene Lizenz: **MIT**. editlicious-editor: MIT. GuiExpert Table: MIT (aktuelle Releases).
 - Farbschemata: nur Farbwerte nach bekannten Editor-Themes, Herkunft in `files-and-folders-tauri/docs/themes.md`.
+
+## 9. Promo-Webseite (`site/`) synchronisieren
+
+- Die Promo-Webseite liegt in diesem Repo unter `site/` und wird auf `krocon.de` über das lokale Astro-CV-Projekt unter
+  `/Users/marckronberg/dev.nosync/astro-krocon-de/public/products/schema-commander/` ausgeliefert.
+- **Pflicht bei jeder Änderung an `site/`:** Nach Änderungen (und ggf. `node site/build.mjs`) den Inhalt von `site/`
+  (ohne `build.mjs` und `README.md`) als Kopie nach
+  `/Users/marckronberg/dev.nosync/astro-krocon-de/public/products/schema-commander/` synchronisieren (sofern der Zielpfad
+  lokal vorhanden ist), z. B. mit
+  `rsync -a --delete --exclude 'build.mjs' --exclude 'README.md' site/ /Users/marckronberg/dev.nosync/astro-krocon-de/public/products/schema-commander/`.
