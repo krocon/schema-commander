@@ -156,7 +156,7 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: Schema Commander v__VERSION__
-          releaseBody: "Unsigned preview build unless noted. Release notes: generate with `pnpm release:notes` (docs/release.md) and paste here before publishing."
+          releaseBody: "The macOS app is signed and notarized, the Windows installers are unsigned. Release notes: generate with `pnpm release:notes` (docs/release.md) and paste here before publishing."
           releaseDraft: ${{ github.event_name != 'workflow_dispatch' || inputs.draft }}
           prerelease: ${{ startsWith(needs.check.outputs.version, '0.') }}
           args: ${{ matrix.args }} --config src-tauri/tauri.sidecar.conf.json
