@@ -177,9 +177,10 @@ Gebaut mit [Tauri 2](https://tauri.app), Angular 22 (zoneless, Signals) und Rust
 
 Pakete für macOS, Windows und Linux liegen auf der
 [Releases-Seite](https://github.com/krocon/schema-commander/releases). Sie werden über einen GitHub-Workflow aus einem
-Tag gebaut ([docs/de/release.md](docs/de/release.md)); solange keine Zertifikate eingerichtet sind, sind sie unsigniert.
-Jedes Paket enthält `THIRD-PARTY-NOTICES.txt` mit den Lizenzen aller enthaltenen Teile; *Hilfe → Über Schema Commander*
-zeigt sie zusammen mit Version und Build.
+Tag gebaut ([docs/de/release.md](docs/de/release.md)). Die macOS-App ist mit einer Apple Developer ID signiert und von
+Apple notarisiert. Die Windows-Installer sind noch nicht signiert: SmartScreen → Weitere Informationen → Trotzdem
+ausführen. Jedes Paket enthält `THIRD-PARTY-NOTICES.txt` mit den Lizenzen aller enthaltenen Teile; *Hilfe → Über Schema
+Commander* zeigt sie zusammen mit Version und Build.
 
 *Hilfe → Nach Updates suchen …* fragt GitHub nach dem neuesten Release und meldet eine neuere Version (die App prüft
 auch beim Start selbsttätig, höchstens einmal am Tag – eine Einstellung schaltet das ab). Nichts über dich wird

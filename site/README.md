@@ -43,9 +43,9 @@ und sollte nach dem Hochladen auf die absolute Adresse gesetzt werden.
   `site.css`), gezeichnet mit den Tokens der App. Darum folgen sie dem hellen und dunklen Schema – und die
   Farbschema-Auswahl setzt einfach die Tokens der Szene auf die Werte des gewählten Schemas. Echte Screenshots
   können später dazukommen (`docs/screenshots/` gibt es noch nicht).
-- **Aussagen wie in der README und in `docs/`:** Datenbanken, Grenzen der KI-Steuerung, Plattformen und „nicht
-  signiert“ stammen von dort. Ändert sich das, die Seite mitziehen. Messwerte nennt die Seite keine: Es gibt noch
-  keine veröffentlichten.
+- **Aussagen wie in der README und in `docs/`:** Datenbanken, Grenzen der KI-Steuerung, Plattformen und die
+  Signierung (macOS signiert und notarisiert, Windows noch nicht) stammen von dort. Ändert sich das, die Seite
+  mitziehen. Messwerte nennt die Seite keine: Es gibt noch keine veröffentlichten.
 - **Download:** Die Knöpfe zeigen auf die Release-Seite bei GitHub (`/releases`), nicht auf `/releases/latest` –
   solange ein Release nur als Entwurf besteht, liefe der zweite ins Leere.
 - **Motion:** Jede Bewegung hat eine Fassung für `prefers-reduced-motion` (die Demo tippt dann nicht, sie zeigt

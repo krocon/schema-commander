@@ -61,7 +61,7 @@
     'common.ctaHeading': 'Run it.',
     'common.ctaDownloadGh': 'Download from GitHub',
     'common.ctaNote':
-      'Free and open source under the MIT license. The packages are not signed yet.',
+      'Free and open source under the MIT license. The macOS app is signed and notarized; the Windows installers are not signed yet.',
     'common.footerGithub': 'Source on GitHub',
     'common.footerIssues': 'Report a problem',
     'common.footerLicense': 'MIT license',
@@ -844,9 +844,9 @@
     'kb.faq5Q': 'How large may a result be?',
     'kb.faq5P':
       'Results are kept by the backend, first in memory and above a limit in a file, with limits you can set. The grid asks for the rows on screen. Sorting, filtering, searching and the figures of a selection work on the stored result without running the statement again.',
-    'kb.faq6Q': 'Why does macOS or Windows warn me when I open the app?',
+    'kb.faq6Q': 'Why does Windows warn me when I open the app?',
     'kb.faq6P':
-      'The packages are not signed yet, so the system does not know the publisher. On macOS, open the app once with a right click and “Open”. On Windows, choose “More info” and “Run anyway”. The source of every release is the tag on GitHub; the packages are built there by a public workflow.',
+      'The macOS app is signed with an Apple Developer ID and notarized by Apple, so it opens like any other app. The Windows installers are not signed yet, so SmartScreen does not know the publisher: choose “More info” and “Run anyway”. The source of every release is the tag on GitHub; the packages are built there by a public workflow.',
     'kb.faq7Q': 'What is it built with?',
     'kb.faq7P':
       'Tauri 2 with a Rust backend and an Angular window. The SQL editor is {{a:https://krocon.de/products/editlicious/|editlicious}}, the grids are the {{a:https://gui.expert|GuiExpert Table}}. Every package carries the licences of what is inside; Help → About shows them.',
@@ -899,7 +899,7 @@
     'common.ctaHeading': 'Ausführen.',
     'common.ctaDownloadGh': 'Auf GitHub herunterladen',
     'common.ctaNote':
-      'Kostenlos und Open Source unter der MIT-Lizenz. Die Pakete sind noch nicht signiert.',
+      'Kostenlos und Open Source unter der MIT-Lizenz. Die macOS-App ist signiert und notarisiert; die Windows-Installer sind noch nicht signiert.',
     'common.footerGithub': 'Quellcode auf GitHub',
     'common.footerIssues': 'Problem melden',
     'common.footerLicense': 'MIT-Lizenz',
@@ -1685,9 +1685,9 @@
     'kb.faq5Q': 'Wie groß darf ein Ergebnis sein?',
     'kb.faq5P':
       'Ergebnisse hält das Backend – zuerst im Speicher und ab einem Limit in einer Datei, mit einstellbaren Grenzen. Das Raster holt nur die Zeilen auf dem Bildschirm. Sortieren, Filtern, Suchen und Kennzahlen der Auswahl arbeiten auf dem gespeicherten Ergebnis, ohne die Anweisung neu auszuführen.',
-    'kb.faq6Q': 'Warum warnen macOS oder Windows beim Öffnen der App?',
+    'kb.faq6Q': 'Warum warnt Windows beim Öffnen der App?',
     'kb.faq6P':
-      'Die Pakete sind noch nicht signiert, daher kennt das System den Herausgeber nicht. Unter macOS öffnen Sie die App einmal per Rechtsklick und „Öffnen“. Unter Windows wählen Sie „Weitere Informationen“ und „Trotzdem ausführen“. Der Quellcode jedes Releases ist der Tag auf GitHub; die Pakete baut dort ein öffentlicher Workflow.',
+      'Die macOS-App ist mit einer Apple Developer ID signiert und von Apple notarisiert, sie öffnet sich wie jede andere App. Die Windows-Installer sind noch nicht signiert, daher kennt SmartScreen den Herausgeber nicht: Wählen Sie „Weitere Informationen“ und „Trotzdem ausführen“. Der Quellcode jedes Releases ist der Tag auf GitHub; die Pakete baut dort ein öffentlicher Workflow.',
     'kb.faq7Q': 'Womit ist die App gebaut?',
     'kb.faq7P':
       'Tauri 2 mit Rust-Backend und Angular-Fenster. Der SQL-Editor ist {{a:https://krocon.de/products/editlicious/|editlicious}}, die Tabellen sind {{a:https://gui.expert|GuiExpert Table}}. Jedes Paket bringt die Lizenzen aller Bestandteile mit; Hilfe → Über zeigt sie an.',
@@ -1740,7 +1740,7 @@
     'common.ctaHeading': 'Exécutez.',
     'common.ctaDownloadGh': 'Télécharger sur GitHub',
     'common.ctaNote':
-      'Gratuit et open source sous licence MIT. Les paquets ne sont pas encore signés.',
+      'Gratuit et open source sous licence MIT. L’app macOS est signée et notarisée ; les installeurs Windows ne sont pas encore signés.',
     'common.footerGithub': 'Code source sur GitHub',
     'common.footerIssues': 'Signaler un problème',
     'common.footerLicense': 'Licence MIT',
@@ -2529,9 +2529,9 @@
     'kb.faq5Q': 'Quelle taille peut atteindre un résultat ?',
     'kb.faq5P':
       'Les résultats sont conservés dans le backend, d’abord en mémoire puis sur disque au-delà d’un seuil réglable. La grille ne demande que les lignes affichées. Tri, filtre, recherche et calculs de sélection opèrent sur le résultat stocké sans relancer la requête.',
-    'kb.faq6Q': 'Pourquoi macOS ou Windows m’avertit à l’ouverture ?',
+    'kb.faq6Q': 'Pourquoi Windows m’avertit à l’ouverture ?',
     'kb.faq6P':
-      'Les paquets ne sont pas encore signés, donc le système ne reconnaît pas l’éditeur. Sur macOS, faites un clic droit puis « Ouvrir » la première fois. Sur Windows, choisissez « Informations complémentaires » puis « Exécuter quand même ». Le code source de chaque version correspond au tag GitHub ; les paquets y sont construits par un workflow public.',
+      'L’app macOS est signée avec un Apple Developer ID et notarisée par Apple : elle s’ouvre comme n’importe quelle app. Les installeurs Windows ne sont pas encore signés, donc SmartScreen ne reconnaît pas l’éditeur : choisissez « Informations complémentaires » puis « Exécuter quand même ». Le code source de chaque version correspond au tag GitHub ; les paquets y sont construits par un workflow public.',
     'kb.faq7Q': 'Avec quoi est-ce construit ?',
     'kb.faq7P':
       'Tauri 2 avec un backend Rust et une interface Angular. L’éditeur SQL est {{a:https://krocon.de/products/editlicious/|editlicious}}, les grilles utilisent {{a:https://gui.expert|GuiExpert Table}}. Chaque paquet inclut les licences de ses composants ; Aide → À propos les affiche.',
@@ -2584,7 +2584,7 @@
     'common.ctaHeading': 'Ejecútalo.',
     'common.ctaDownloadGh': 'Descargar en GitHub',
     'common.ctaNote':
-      'Gratis y de código abierto bajo licencia MIT. Los paquetes aún no están firmados.',
+      'Gratis y de código abierto bajo licencia MIT. La app de macOS está firmada y notarizada; los instaladores de Windows aún no están firmados.',
     'common.footerGithub': 'Código fuente en GitHub',
     'common.footerIssues': 'Informar de un problema',
     'common.footerLicense': 'Licencia MIT',
@@ -3372,9 +3372,9 @@
     'kb.faq5Q': '¿Qué tamaño puede tener un resultado?',
     'kb.faq5P':
       'El backend conserva los resultados primero en memoria y, pasado un límite configurable, en disco. La cuadrícula solo pide las filas en pantalla. Ordenar, filtrar, buscar y las cifras de selección trabajan sobre el resultado guardado sin reejecutar la consulta.',
-    'kb.faq6Q': '¿Por qué macOS o Windows muestra un aviso al abrir la app?',
+    'kb.faq6Q': '¿Por qué Windows muestra un aviso al abrir la app?',
     'kb.faq6P':
-      'Los paquetes aún no están firmados, así que el sistema no reconoce al editor. En macOS ábrela la primera vez con clic derecho y «Abrir». En Windows elige «Más información» y «Ejecutar de todas formas». El código de cada versión está en su etiqueta de GitHub y los paquetes se generan allí con un flujo público.',
+      'La app de macOS está firmada con un Apple Developer ID y notarizada por Apple, así que se abre como cualquier otra app. Los instaladores de Windows aún no están firmados, así que SmartScreen no reconoce al editor: elige «Más información» y «Ejecutar de todas formas». El código de cada versión está en su etiqueta de GitHub y los paquetes se generan allí con un flujo público.',
     'kb.faq7Q': '¿Con qué está construida?',
     'kb.faq7P':
       'Tauri 2 con backend en Rust y ventana en Angular. El editor SQL es {{a:https://krocon.de/products/editlicious/|editlicious}} y las tablas usan {{a:https://gui.expert|GuiExpert Table}}. Cada paquete incluye las licencias de sus componentes; Ayuda → Acerca de las muestra.',
@@ -3427,7 +3427,7 @@
     'common.ctaHeading': 'Uruchom go.',
     'common.ctaDownloadGh': 'Pobierz z GitHuba',
     'common.ctaNote':
-      'Darmowy i open source na licencji MIT. Pakiety nie są jeszcze podpisane.',
+      'Darmowy i open source na licencji MIT. Aplikacja dla macOS jest podpisana i notaryzowana; instalatory dla Windows nie są jeszcze podpisane.',
     'common.footerGithub': 'Kod źródłowy na GitHubie',
     'common.footerIssues': 'Zgłoś problem',
     'common.footerLicense': 'Licencja MIT',
@@ -4214,9 +4214,9 @@
     'kb.faq5Q': 'Jak duży może być wynik?',
     'kb.faq5P':
       'Wyniki przechowuje backend – najpierw w pamięci, a powyżej ustawialnego limitu w pliku. Tabela pobiera tylko widoczne wiersze. Sortowanie, filtrowanie, szukanie i statystyki zaznaczenia działają na zapisanym wyniku bez powtarzania zapytania.',
-    'kb.faq6Q': 'Dlaczego macOS lub Windows ostrzega przy pierwszym uruchomieniu?',
+    'kb.faq6Q': 'Dlaczego Windows ostrzega przy pierwszym uruchomieniu?',
     'kb.faq6P':
-      'Pakiety nie są jeszcze podpisane, więc system nie rozpoznaje wydawcy. W macOS otwórz aplikację raz prawym przyciskiem i „Otwórz”. W Windows wybierz „Więcej informacji” i „Uruchom mimo to”. Źródłem każdego wydania jest tag na GitHubie; pakiety buduje tam publiczny workflow.',
+      'Aplikacja dla macOS jest podpisana certyfikatem Apple Developer ID i notaryzowana przez Apple, więc otwiera się jak każda inna aplikacja. Instalatory dla Windows nie są jeszcze podpisane, więc SmartScreen nie rozpoznaje wydawcy: wybierz „Więcej informacji” i „Uruchom mimo to”. Źródłem każdego wydania jest tag na GitHubie; pakiety buduje tam publiczny workflow.',
     'kb.faq7Q': 'W czym to jest zbudowane?',
     'kb.faq7P':
       'Tauri 2 z backendem w Rust i oknem w Angularze. Edytor SQL to {{a:https://krocon.de/products/editlicious/|editlicious}}, a tabele to {{a:https://gui.expert|GuiExpert Table}}. Każdy pakiet zawiera licencje składników; pokazuje je Pomoc → O aplikacji.',
@@ -4269,7 +4269,7 @@
     'common.ctaHeading': 'Запустите его.',
     'common.ctaDownloadGh': 'Скачать с GitHub',
     'common.ctaNote':
-      'Бесплатно и с открытым исходным кодом под лицензией MIT. Пакеты пока не подписаны.',
+      'Бесплатно и с открытым исходным кодом под лицензией MIT. Приложение для macOS подписано и нотаризовано; установщики для Windows пока не подписаны.',
     'common.footerGithub': 'Исходный код на GitHub',
     'common.footerIssues': 'Сообщить о проблеме',
     'common.footerLicense': 'Лицензия MIT',
@@ -5057,9 +5057,9 @@
     'kb.faq5Q': 'Насколько большим может быть результат?',
     'kb.faq5P':
       'Результаты держит бэкенд — сначала в памяти, а сверх настраиваемого лимита в файле. Таблица запрашивает только видимые на экране строки. Сортировка, фильтр, поиск и подсчёт выделения работают по сохранённому результату без повторного запуска.',
-    'kb.faq6Q': 'Почему macOS или Windows предупреждает при открытии?',
+    'kb.faq6Q': 'Почему Windows предупреждает при открытии?',
     'kb.faq6P':
-      'Пакеты ещё не подписаны, поэтому система не знает издателя. В macOS откройте приложение один раз правым кликом и выберите «Открыть». В Windows нажмите «Подробнее» и «Выполнить в любом случае». Исходный код каждого релиза — в теге на GitHub, а пакеты собирает публичный workflow.',
+      'Приложение для macOS подписано сертификатом Apple Developer ID и нотаризовано Apple, поэтому открывается как любое другое приложение. Установщики для Windows пока не подписаны, поэтому SmartScreen не знает издателя: нажмите «Подробнее» и «Выполнить в любом случае». Исходный код каждого релиза — в теге на GitHub, а пакеты собирает публичный workflow.',
     'kb.faq7Q': 'На чём оно написано?',
     'kb.faq7P':
       'Tauri 2 с бэкендом на Rust и окном на Angular. SQL-редактор — {{a:https://krocon.de/products/editlicious/|editlicious}}, таблицы — {{a:https://gui.expert|GuiExpert Table}}. Каждый пакет содержит лицензии всех компонентов; их показывает Справка → О программе.',

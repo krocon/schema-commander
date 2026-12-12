@@ -173,9 +173,10 @@ Zbudowany w oparciu o [Tauri 2](https://tauri.app), Angular 22 (bez Zone.js, Sig
 
 Pakiety dla macOS, Windows i Linux znajdują się na
 [stronie wydań](https://github.com/krocon/schema-commander/releases). Buduje je workflow GitHub na podstawie tagu
-([docs/pl/release.md](docs/pl/release.md)); dopóki nie zostaną skonfigurowane certyfikaty, pakiety są niepodpisane.
-Każdy pakiet zawiera plik `THIRD-PARTY-NOTICES.txt` z licencjami wszystkich składników; *Pomoc → O Schema Commander*
-pokazuje go wraz z wersją i informacją o kompilacji.
+([docs/pl/release.md](docs/pl/release.md)). Aplikacja dla macOS jest podpisana certyfikatem Apple Developer ID
+i notaryzowana przez Apple. Instalatory dla Windows nie są jeszcze podpisane: SmartScreen → Więcej informacji → Uruchom
+mimo to. Każdy pakiet zawiera plik `THIRD-PARTY-NOTICES.txt` z licencjami wszystkich składników; *Pomoc → O Schema
+Commander* pokazuje go wraz z wersją i informacją o kompilacji.
 
 *Pomoc → Sprawdź aktualizacje …* pyta GitHub o najnowsze wydanie i informuje, gdy dostępna jest nowsza wersja (aplikacja
 sprawdza to także sama przy starcie, najwyżej raz dziennie — można to wyłączyć w ustawieniach). Nic o Tobie nie jest
